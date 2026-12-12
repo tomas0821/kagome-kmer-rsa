@@ -1,0 +1,41 @@
+triangular-2-2-0.000000-512 done 50 samples in 10.0 s
+triangular k=2 done
+triangular-3-3-0.000000-512 done 50 samples in 10.3 s
+triangular k=3 done
+triangular-4-4-0.000000-512 done 50 samples in 8.0 s
+triangular k=4 done
+triangular-5-5-0.000000-512 done 50 samples in 7.0 s
+triangular k=5 done
+triangular-6-6-0.000000-512 done 50 samples in 7.5 s
+triangular k=6 done
+triangular-7-7-0.000000-512 done 50 samples in 6.8 s
+triangular k=7 done
+triangular-8-8-0.000000-512 done 50 samples in 6.2 s
+triangular k=8 done
+triangular-10-10-0.000000-512 done 50 samples in 7.6 s
+triangular k=10 done
+triangular-12-12-0.000000-512 done 50 samples in 6.2 s
+triangular k=12 done
+triangular-16-16-0.000000-512 done 50 samples in 5.9 s
+triangular k=16 done
+square-2-2-0.000000-512 done 50 samples in 8.5 s
+square k=2 done
+square-3-3-0.000000-512 done 50 samples in 7.0 s
+square k=3 done
+square-4-4-0.000000-512 done 50 samples in 5.9 s
+square k=4 done
+square-5-5-0.000000-512 done 50 samples in 6.5 s
+square k=5 done
+square-6-6-0.000000-512 done 50 samples in 6.4 s
+square k=6 done
+square-7-7-0.000000-512 done 50 samples in 5.6 s
+square k=7 done
+square-8-8-0.000000-512 done 50 samples in 5.4 s
+square k=8 done
+square-10-10-0.000000-512 done 50 samples in 5.6 s
+square k=10 done
+square-12-12-0.000000-512 done 50 samples in 6.0 s
+square k=12 done
+square-16-16-0.000000-512 done 50 samples in 5.6 s
+square k=16 done
+S6 finished

@@ -1,0 +1,116 @@
+kagome-6-6-0.000000-128 done 400 samples in 0.5 s
+kagome-6-6-0.000000-256 done 400 samples in 2.1 s
+kagome-6-6-0.000000-512 done 400 samples in 11.0 s
+kagome-6-6-0.000000-1024 done 400 samples in 57.0 s
+kagome-6-6-0.000000-2048 done 400 samples in 180.3 s
+kagome-6-6-0.000000-4096 done 200 samples in 401.6 s
+kagome-5-5-0.000000-128 done 400 samples in 0.5 s
+kagome-5-5-0.000000-256 done 400 samples in 2.0 s
+kagome-5-5-0.000000-512 done 400 samples in 10.8 s
+kagome-5-5-0.000000-1024 done 400 samples in 58.9 s
+kagome-5-5-0.000000-2048 done 400 samples in 185.6 s
+kagome-5-5-0.000000-4096 done 200 samples in 436.3 s
+kagome-7-7-0.000000-128 done 400 samples in 0.5 s
+kagome-7-7-0.000000-256 done 400 samples in 2.2 s
+kagome-7-7-0.000000-512 done 400 samples in 12.1 s
+kagome-7-7-0.000000-1024 done 400 samples in 62.6 s
+kagome-7-7-0.000000-2048 done 400 samples in 177.3 s
+kagome-7-7-0.000000-4096 done 200 samples in 409.4 s
+kagome-4-4-0.000000-128 done 400 samples in 0.5 s
+kagome-4-4-0.000000-256 done 400 samples in 2.3 s
+kagome-4-4-0.000000-512 done 400 samples in 12.0 s
+kagome-4-4-0.000000-1024 done 400 samples in 68.1 s
+kagome-4-4-0.000000-2048 done 400 samples in 211.0 s
+kagome-4-4-0.000000-4096 done 200 samples in 550.6 s
+kagome-3-3-0.000000-128 done 400 samples in 0.7 s
+kagome-3-3-0.000000-256 done 400 samples in 3.4 s
+kagome-3-3-0.000000-512 done 400 samples in 19.2 s
+kagome-3-3-0.000000-1024 done 400 samples in 87.7 s
+kagome-3-3-0.000000-2048 done 400 samples in 256.4 s
+kagome-3-3-0.000000-4096 done 200 samples in 782.3 s
+kagome-2-2-0.000000-128 done 400 samples in 0.7 s
+kagome-2-2-0.000000-256 done 400 samples in 3.4 s
+kagome-2-2-0.000000-512 done 400 samples in 25.2 s
+kagome-2-2-0.000000-1024 done 400 samples in 117.1 s
+kagome-2-2-0.000000-2048 done 400 samples in 377.7 s
+kagome-2-2-0.000000-4096 done 200 samples in 1034.1 s
+kagome-8-8-0.000000-128 done 400 samples in 0.9 s
+kagome-8-8-0.000000-256 done 400 samples in 3.6 s
+kagome-8-8-0.000000-512 done 400 samples in 22.6 s
+kagome-8-8-0.000000-1024 done 400 samples in 93.8 s
+kagome-8-8-0.000000-2048 done 400 samples in 268.0 s
+kagome-8-8-0.000000-4096 done 200 samples in 563.8 s
+kagome-9-9-0.000000-128 done 400 samples in 0.7 s
+kagome-9-9-0.000000-256 done 400 samples in 3.2 s
+kagome-9-9-0.000000-512 done 400 samples in 17.2 s
+kagome-9-9-0.000000-1024 done 400 samples in 84.3 s
+kagome-9-9-0.000000-2048 done 400 samples in 218.8 s
+kagome-9-9-0.000000-4096 done 200 samples in 553.4 s
+kagome-10-10-0.000000-128 done 400 samples in 1.0 s
+kagome-10-10-0.000000-256 done 400 samples in 4.0 s
+kagome-10-10-0.000000-512 done 400 samples in 19.6 s
+kagome-10-10-0.000000-1024 done 400 samples in 93.5 s
+kagome-10-10-0.000000-2048 done 400 samples in 240.7 s
+kagome-10-10-0.000000-4096 done 200 samples in 578.1 s
+kagome-12-12-0.000000-128 done 400 samples in 0.9 s
+kagome-12-12-0.000000-256 done 400 samples in 4.0 s
+kagome-12-12-0.000000-512 done 400 samples in 20.4 s
+kagome-12-12-0.000000-1024 done 400 samples in 104.9 s
+kagome-12-12-0.000000-2048 done 400 samples in 237.3 s
+kagome-12-12-0.000000-4096 done 200 samples in 565.0 s
+kagome-16-16-0.000000-128 done 400 samples in 0.8 s
+kagome-16-16-0.000000-256 done 400 samples in 3.3 s
+kagome-16-16-0.000000-512 done 400 samples in 18.4 s
+kagome-16-16-0.000000-1024 done 400 samples in 89.9 s
+kagome-16-16-0.000000-2048 done 400 samples in 200.6 s
+kagome-16-16-0.000000-4096 done 200 samples in 443.5 s
+lieb-2-2-0.000000-128 done 400 samples in 0.5 s
+lieb-2-2-0.000000-256 done 400 samples in 2.4 s
+lieb-2-2-0.000000-512 done 400 samples in 15.7 s
+lieb-2-2-0.000000-1024 done 400 samples in 93.8 s
+lieb-2-2-0.000000-2048 done 200 samples in 105.2 s
+lieb-3-3-0.000000-128 done 400 samples in 0.5 s
+lieb-3-3-0.000000-256 done 400 samples in 2.2 s
+lieb-3-3-0.000000-512 done 400 samples in 14.3 s
+lieb-3-3-0.000000-1024 done 400 samples in 79.3 s
+lieb-3-3-0.000000-2048 done 200 samples in 109.2 s
+lieb-4-4-0.000000-128 done 400 samples in 0.6 s
+lieb-4-4-0.000000-256 done 400 samples in 2.5 s
+lieb-4-4-0.000000-512 done 400 samples in 16.6 s
+lieb-4-4-0.000000-1024 done 400 samples in 80.1 s
+lieb-4-4-0.000000-2048 done 200 samples in 83.6 s
+lieb-5-5-0.000000-128 complete
+lieb-5-5-0.000000-256 complete
+lieb-5-5-0.000000-512 complete
+lieb-5-5-0.000000-1024 complete
+lieb-5-5-0.000000-2048 complete
+lieb-6-6-0.000000-128 complete
+lieb-6-6-0.000000-256 complete
+lieb-6-6-0.000000-512 complete
+lieb-6-6-0.000000-1024 complete
+lieb-6-6-0.000000-2048 complete
+lieb-7-7-0.000000-128 complete
+lieb-7-7-0.000000-256 complete
+lieb-7-7-0.000000-512 complete
+lieb-7-7-0.000000-1024 complete
+lieb-7-7-0.000000-2048 complete
+lieb-8-8-0.000000-128 complete
+lieb-8-8-0.000000-256 complete
+lieb-8-8-0.000000-512 complete
+lieb-8-8-0.000000-1024 complete
+lieb-8-8-0.000000-2048 complete
+checkerboard-2-2-0.000000-256 complete
+checkerboard-2-2-0.000000-1024 complete
+checkerboard-4-4-0.000000-256 complete
+checkerboard-4-4-0.000000-1024 complete
+checkerboard-6-6-0.000000-256 complete
+checkerboard-6-6-0.000000-1024 complete
+checkerboard-8-8-0.000000-256 complete
+checkerboard-8-8-0.000000-1024 complete
+checkerboard-12-12-0.000000-256 complete
+checkerboard-12-12-0.000000-1024 complete
+checkerboard-16-16-0.000000-256 complete
+checkerboard-16-16-0.000000-1024 complete
+checkerboard-32-32-0.000000-256 complete
+checkerboard-32-32-0.000000-1024 complete
+S2 finished

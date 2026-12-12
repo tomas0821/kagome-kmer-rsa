@@ -1,0 +1,11 @@
+two crossing lines: wrap_e/cross = [1. 1.]
+kagome M=512 k=  6 avail/site lat=0.2834 lon=0.0028 mix=0.0478 | J1 P=0.50 Pmax=0.288 | +lat P=1.00 Pmax=0.588 | +lon P=1.00 Pmax=0.444 | +mix P=1.00 Pmax=0.578
+      matched added bonds/site -> P (lat | lon | mix):  0.005: 1.00 |   n/a | 1.00  0.01: 1.00 |   n/a | 1.00  0.02: 1.00 |   n/a | 1.00  0.03: 1.00 |   n/a | 1.00
+kagome M=512 k=  8 avail/site lat=0.2978 lon=0.0019 mix=0.0322 | J1 P=0.00 Pmax=0.021 | +lat P=1.00 Pmax=0.546 | +lon P=0.00 Pmax=0.037 | +mix P=1.00 Pmax=0.515
+      matched added bonds/site -> P (lat | lon | mix):  0.005: 0.00 |   n/a | 0.08  0.01: 0.08 |   n/a | 0.83  0.02: 1.00 |   n/a | 1.00  0.03: 1.00 |   n/a | 1.00
+kagome M=512 k= 12 avail/site lat=0.3131 lon=0.0010 mix=0.0174 | J1 P=0.00 Pmax=0.007 | +lat P=1.00 Pmax=0.503 | +lon P=0.00 Pmax=0.008 | +mix P=1.00 Pmax=0.402
+      matched added bonds/site -> P (lat | lon | mix):  0.005: 0.00 |   n/a | 0.00  0.01: 0.00 |   n/a | 0.08  0.02: 0.42 |   n/a |   n/a  0.03: 1.00 |   n/a |   n/a
+kagome M=512 k= 16 avail/site lat=0.3200 lon=0.0007 mix=0.0110 | J1 P=0.00 Pmax=0.006 | +lat P=1.00 Pmax=0.481 | +lon P=0.00 Pmax=0.007 | +mix P=0.33 Pmax=0.228
+      matched added bonds/site -> P (lat | lon | mix):  0.005: 0.00 |   n/a | 0.00  0.01: 0.00 |   n/a | 0.25  0.02: 0.25 |   n/a |   n/a  0.03: 1.00 |   n/a |   n/a
+kagome M=512 k= 32 avail/site lat=0.3305 lon=0.0002 mix=0.0035 | J1 P=0.00 Pmax=0.005 | +lat P=1.00 Pmax=0.448 | +lon P=0.00 Pmax=0.005 | +mix P=0.00 Pmax=0.024
+      matched added bonds/site -> P (lat | lon | mix):  0.005: 0.00 |   n/a |   n/a  0.01: 0.00 |   n/a |   n/a  0.02: 0.92 |   n/a |   n/a  0.03: 1.00 |   n/a |   n/a

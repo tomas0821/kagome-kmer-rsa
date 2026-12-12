@@ -1,0 +1,25 @@
+square-20-20-0.000000-512 done 100 samples in 12.4 s
+square-24-24-0.000000-512 done 100 samples in 10.6 s
+square-32-32-0.000000-512 done 100 samples in 11.8 s
+square-48-48-0.000000-1024 done 40 samples in 26.8 s
+square-64-64-0.000000-1024 done 40 samples in 27.9 s
+square-96-96-0.000000-2048 done 20 samples in 68.0 s
+square-128-128-0.000000-2048 done 20 samples in 68.2 s
+S1pre square done
+triangular-20-20-0.000000-512 done 100 samples in 12.5 s
+triangular-24-24-0.000000-512 done 100 samples in 12.1 s
+triangular-32-32-0.000000-512 done 100 samples in 11.9 s
+triangular-48-48-0.000000-1024 done 40 samples in 29.0 s
+triangular-64-64-0.000000-1024 done 40 samples in 28.9 s
+triangular-96-96-0.000000-2048 done 20 samples in 76.5 s
+triangular-128-128-0.000000-2048 done 20 samples in 88.3 s
+S1pre triangular done
+checkerboard-20-20-0.000000-512 done 100 samples in 12.2 s
+checkerboard-24-24-0.000000-512 done 100 samples in 11.1 s
+checkerboard-32-32-0.000000-512 done 100 samples in 12.8 s
+checkerboard-48-48-0.000000-1024 done 40 samples in 25.8 s
+checkerboard-64-64-0.000000-1024 done 40 samples in 27.5 s
+checkerboard-96-96-0.000000-2048 done 20 samples in 73.1 s
+checkerboard-128-128-0.000000-2048 done 20 samples in 77.6 s
+S1pre checkerboard done
+S1pre finished

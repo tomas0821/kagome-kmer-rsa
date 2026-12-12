@@ -1,0 +1,7 @@
+two crossing lines: wrap_e/cross = [1. 1.]
+kagome M=1024 k=  6 avail/site lat=0.2840 lon=0.0029 mix=0.0480 | J1 P=0.33 Pmax=0.243 | +lat P=1.00 Pmax=0.588 | +lon P=1.00 Pmax=0.444 | +mix P=1.00 Pmax=0.577
+      matched added bonds/site -> P (lat | lon | mix):  0.005: 1.00 |   n/a | 1.00  0.01: 1.00 |   n/a | 1.00  0.02: 1.00 |   n/a | 1.00  0.03: 1.00 |   n/a | 1.00
+kagome M=1024 k=  8 avail/site lat=0.2988 lon=0.0018 mix=0.0324 | J1 P=0.00 Pmax=0.008 | +lat P=1.00 Pmax=0.547 | +lon P=0.00 Pmax=0.013 | +mix P=1.00 Pmax=0.516
+      matched added bonds/site -> P (lat | lon | mix):  0.005: 0.00 |   n/a | 0.00  0.01: 0.00 |   n/a | 1.00  0.02: 1.00 |   n/a | 1.00  0.03: 1.00 |   n/a | 1.00
+kagome M=1024 k= 16 avail/site lat=0.3203 lon=0.0006 mix=0.0111 | J1 P=0.00 Pmax=0.002 | +lat P=1.00 Pmax=0.482 | +lon P=0.00 Pmax=0.003 | +mix P=0.17 Pmax=0.180
+      matched added bonds/site -> P (lat | lon | mix):  0.005: 0.00 |   n/a | 0.00  0.01: 0.00 |   n/a | 0.00  0.02: 0.00 |   n/a |   n/a  0.03: 1.00 |   n/a |   n/a

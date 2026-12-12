@@ -1,0 +1,2 @@
+N 49152 bonds 98304 degree set {4}
+kagome dimer RSA theta_J = 0.87768 +- 0.00006   (8/9 = 0.88889)

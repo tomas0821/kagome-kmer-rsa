@@ -1,0 +1,9 @@
+two crossing lines: wrap_e/cross = [1. 1.]
+lieb M=512 k=  2 avail/site lat=0.1483 lon=0.0387 mix=0.1487 | J1 P=0.00 Pmax=0.002 | +lat P=1.00 Pmax=0.665 | +lon P=1.00 Pmax=0.659 | +mix P=1.00 Pmax=0.664
+      matched added bonds/site -> P (lat | lon | mix):  0.005: 0.00 | 0.00 | 0.00  0.01: 0.00 | 0.00 | 0.00  0.02: 0.00 | 1.00 | 0.08  0.03: 0.17 | 1.00 | 1.00
+lieb M=512 k=  4 avail/site lat=0.1759 lon=0.0130 mix=0.0777 | J1 P=0.00 Pmax=0.001 | +lat P=1.00 Pmax=0.598 | +lon P=0.00 Pmax=0.011 | +mix P=1.00 Pmax=0.581
+      matched added bonds/site -> P (lat | lon | mix):  0.005: 0.00 | 0.00 | 0.00  0.01: 0.00 | 0.00 | 0.00  0.02: 0.00 |   n/a | 0.00  0.03: 0.00 |   n/a | 0.25
+lieb M=512 k=  5 avail/site lat=0.1732 lon=0.0077 mix=0.0476 | J1 P=0.00 Pmax=0.030 | +lat P=1.00 Pmax=0.612 | +lon P=0.50 Pmax=0.273 | +mix P=1.00 Pmax=0.588
+      matched added bonds/site -> P (lat | lon | mix):  0.005: 0.00 | 0.00 | 0.00  0.01: 0.00 |   n/a | 0.00  0.02: 0.58 |   n/a | 1.00  0.03: 1.00 |   n/a | 1.00
+lieb M=512 k=  6 avail/site lat=0.1777 lon=0.0064 mix=0.0449 | J1 P=0.00 Pmax=0.001 | +lat P=1.00 Pmax=0.560 | +lon P=0.00 Pmax=0.003 | +mix P=1.00 Pmax=0.497
+      matched added bonds/site -> P (lat | lon | mix):  0.005: 0.00 | 0.00 | 0.00  0.01: 0.00 |   n/a | 0.00  0.02: 0.00 |   n/a | 0.00  0.03: 0.00 |   n/a | 0.42

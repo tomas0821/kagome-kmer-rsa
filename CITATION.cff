@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the archive and the accompanying paper."
+title: "Straight k-mer random sequential adsorption on the kagome and Lieb lattices: code and data"
+authors:
+  - family-names: Rojas
+    given-names: Tomas
+    affiliation: "Universidad de Costa Rica"
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/tomas0821/kagome-kmer-rsa"
+keywords:
+  - random sequential adsorption
+  - percolation
+  - jamming
+  - kagome lattice
+  - Lieb lattice
+  - k-mers

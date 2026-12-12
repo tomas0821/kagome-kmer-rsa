@@ -1,0 +1,72 @@
+# Straight k-mer random sequential adsorption on the kagome and Lieb lattices: code and data
+
+Code and per-sample data for the manuscript *When every contact involves a rod end: random sequential adsorption of
+straight rods and jammed states that do not percolate on the kagome and Lieb lattices* (T. Rojas, in preparation for
+J. Stat. Mech.: Theory Exp.).
+
+Straight rigid k-mers are deposited by random sequential adsorption (isotropic over the lattice's line directions,
+non-overlap the only rule) until the lattice is exactly jammed, and the jammed state is tested for a wrapping cluster on
+periodic tori. On the kagome lattice the jammed state percolates for k ≤ 5, while for every k ≥ 6 tested the
+probability that it wraps falls towards zero as the system grows (finite-size scaling up to 8192 × 8192 grid sites);
+on the Lieb lattice only k = 3 percolates. Controls cover the square, triangular, checkerboard
+and honeycomb (zigzag) lattices and bond needles on the square lattice with and without crossings.
+
+## Contents
+
+| path | what |
+|---|---|
+| `code/kmer_rsa.py` | RSA to exact jamming (random attempts, then exponential clocks over all available placements); Newman–Ziff union-find with displacement vectors for wrapping; cluster statistics |
+| `code/run.py` | resumable parallel driver, one CSV row per sample |
+| `code/cf2.py`, `honey.py`, `dil.py`, `kp.py`, `ctrl.py`, `contacts.py`, `s5.py`, `site_pc.py` | control models and observables: cross-wrapping classes, honeycomb zigzag rods, random dilution, bond needles, control lattices, contact statistics, anisotropic deposition, site thresholds |
+| `code/theory/` | exact periodic constructions (Propositions of the paper); `verify_constructions.py` checks them |
+| `code/xcheck.py`, `validate.py`, `t_honey.py`, `t_cf2.py`, `indep_dimer.py` | tests: union-find against breadth-first search, literature values, an independent dimer code |
+| `code/prod_S*.sh` | the production stages exactly as run |
+| `code/analysis/` | summaries, fits and tables |
+| `code/figs/` | figures: `fig_data.py` (data plots), `fig_schematic.py` (vector versions of Figs. 1, 2, 4), `fig_ovito.sh` (OVITO renders of Figs. 1, 2, 4 used in the paper) |
+| `data/prod/` | per-sample production data, stage by stage, with the derived JSON files and `code_hashes.txt` per stage |
+| `figures/`, `tables/` | the paper's figures and LaTeX tables as generated |
+
+## Data
+
+Each `data/prod/<stage>/<lattice>_k<k>_M<M>.csv` holds one row per independent sample (lattice of M × M grid sites,
+periodic). Main columns: `seed`; `theta_J`, the jamming coverage; `wrap_e`, 1 if the jammed state has a cluster that
+wraps the torus in either direction (averaged over samples this is R_e); `theta_wrap_e`, the coverage at which a
+wrapping cluster first appears during deposition; `Pmax`, the fraction of all sites in the largest cluster;
+`n_kmers`; `f_d0`–`f_d2`, the fraction of k-mers in each direction. A value of −1 means not computed in that run;
+the remaining columns are diagnostics described in `code/kmer_rsa.py`.
+
+**Use `wrap_e` only.** The direction-resolved flags `wrap_b`, `wrap_u`, `wrap_v` and `theta_wrap_b` are not valid on
+the 60° kagome torus. Cross-wrapping is computed separately by `code/cf2.py`.
+
+Derived files: `summary.json` (from `analysis/collect.py`), `pc_fit.json`, `s5_fit.json`, `ratio_fit.json`,
+`efold_fit.json`, `firstwrap_check.json`. Planning-phase exploration runs are not included and were never pooled with
+these data.
+
+## Reproducing
+
+Python 3.12 with numpy 2.5, numba 0.68, scipy 1.18 and matplotlib 3.11 (the versions used). Figures 1, 2 and 4 also
+need OVITO 3.17 (`pip install ovito`); headless rendering needs `libOpenGL.so.0` on `LD_LIBRARY_PATH`.
+
+```bash
+cd code
+export NUMBA_NUM_THREADS=1
+python xcheck.py && python validate.py && python t_honey.py && python t_cf2.py   # tests
+python verify_constructions.py                                                   # exact constructions
+# one production run: LAT K1 K2 X M NSAMP WORKERS OUT [--nocf] [--n1 3.0] [--a A]
+python run.py kagome 6 6 0 2048 400 6 ../data/prod/S2/kagome_k6_M2048.csv --nocf
+bash prod_S2.sh                                                                  # a full stage (see each script)
+python analysis/collect.py ../data/prod ../data/prod/summary.json
+python analysis/pc_fit.py ../data/prod ../data/prod/pc_fit.json
+python analysis/tables.py ../data/prod/summary.json ../tables
+python analysis/sm_tables.py ../data/prod ../tables
+python figs/fig_data.py ../data/prod/summary.json ../figures
+bash figs/fig_ovito.sh            # Figs. 1, 2, 4 (set PY_SIM, PY_OVITO, OVITO_LIBGL for your machine)
+```
+
+`run.py` appends to its CSV and skips sample indices already present, so an interrupted run resumes. Seeds are derived
+from the run parameters, so a rerun reproduces the same samples. The sampler used for the production data is
+`code/kmer_rsa.py` with sha256 `007adfa1511394ca35d9671b228db007f5d1012a99f311260093f60461a9a75b`.
+
+## Licence
+
+Code: MIT (`LICENSE`). Data, figures and tables: CC BY 4.0 (`data/LICENSE.md`).

@@ -1,0 +1,111 @@
+"""OVITO figures, step 1 (project venv, needs numba): rebuild the geometry of Figures 1, 2 and 4 exactly as
+fig_schematic.py draws them (fig1, fig3 -> fig2_snapshots, fig2 -> fig4_constructions) and save it as JSON for
+fig_ovito_render.py. Same lattices, cases, seeds, median-sample rule, windows and end trims; fig_schematic.py itself is
+imported read-only and not changed. Axis limits are those matplotlib's autoscale gives the vector figures.
+usage: python fig_ovito_dump.py OUT.json        (normally run through fig_ovito.sh)"""
+import sys, os, csv, json
+import numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import fig_schematic as F          # brings K (kmer_rsa, read-only), xy, bonds, present, is_bond, kmer_clusters
+S, K, xy, R3 = F.S, F.K, F.xy, F.R3
+
+def lims(xs, ys, m=0.05):          # matplotlib's default autoscale margins
+    x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
+    return [x0 - m * (x1 - x0), x1 + m * (x1 - x0), y0 - m * (y1 - y0), y1 + m * (y1 - y0)]
+
+out = {'fig1': [], 'fig2': [], 'fig4': []}
+
+# ---------------- Figure 1: the six lattices (cases as in F.fig1)
+def line(u0, v0, du, dv, k): return [(u0 + j * du, v0 + j * dv) for j in range(k)]
+def zig(u0, v0, k): return [(u0 + j, v0) for j in range(k)]
+cases = [('square', 'square', 8, line(2, 3, 1, 0, 4), line(2, 4, 1, 0, 4)),
+         ('triangular', 'triangular', 8, line(2, 3, 1, 0, 4), line(1, 4, 1, 0, 4)),
+         ('checkerboard (diagonal family)', 'checkerboard', 8, line(2, 2, 1, 1, 4), line(4, 2, 1, 1, 4)),
+         ('honeycomb, zigzag k-mers', 'honeycomb', 9, zig(2, 3, 4), zig(2, 4, 4)),
+         ('kagome', 'kagome', 9, line(2, 3, 1, 0, 4), line(1, 5, 1, 0, 4)),
+         ('Lieb', 'lieb', 9, line(2, 2, 1, 0, 4), line(2, 4, 1, 0, 4))]
+for (title, lat, n, A, B), lab in zip(cases, 'abcdef'):
+    bl = F.bonds(lat, n)
+    segs = [[xy(lat, *a), xy(lat, *b)] for a, b in bl]
+    pts = [xy(lat, u, v) for u in range(n) for v in range(n) if F.present(lat, u, v)]
+    contacts = [[xy(lat, *a), xy(lat, *b)] for a in A for b in B if F.is_bond(lat, a, b, bl)]
+    rods = [([xy(lat, *s) for s in A], S.SLOT[0]), ([xy(lat, *s) for s in B], S.SLOT[0])]
+    notes = [f'bonds between the two k-mers: {len(contacts)}']
+    if lat == 'checkerboard':
+        C = line(2, 5, 1, -1, 4)
+        assert all(K.on_line(K.LATS[lat], 3, u, v) for u, v in A + B) and all(K.on_line(K.LATS[lat], 4, u, v) for u, v in C)
+        rods.insert(0, ([xy(lat, *q) for q in C], S.SLOT[1]))
+        notes.append('a crossing rod (orange) touches both')
+    allx = [p[0] for p in pts] + [p[0] for r, _ in rods for p in r] + [q[0] for sg in segs for q in sg]
+    ally = [p[1] for p in pts] + [p[1] for r, _ in rods for p in r] + [q[1] for sg in segs for q in sg]
+    out['fig1'].append(dict(title=f'({lab}) {title}', segs=segs, sites=pts, contacts=contacts,
+                            rods=[[r, c] for r, c in rods], empties=[], notes=notes, lims=lims(allx, ally)))
+
+# ---------------- Figure 2: jammed snapshots (cases, seed scan and median rule as in F.fig3)
+L = K.LATS['kagome']
+prod = os.path.join(HERE, '..', '..', 'data', 'prod', 'S2')
+for (k, M, seed, W), lab in zip([(3, 128, 3101, 36), (6, 256, 3106, 60), (16, 512, 3116, 128)], 'abc'):
+    med = float(np.median([float(r['Pmax']) for r in csv.DictReader(open(os.path.join(prod, f'kagome_k{k}_M{M}.csv')))]))
+    best = None
+    for sd in range(seed, seed + 30):
+        o = K.sample_full(L, M, k, k, 0.0, -1.0, sd, 3.0, False)
+        if best is None or abs(o[0][7] - med) < abs(best[0][7] - med): best = o
+    res, occ, _ = best
+    nk = int(res[12])
+    roots = F.kmer_clusters(occ, M, L, nk)
+    rid, cnt = np.unique(roots, return_counts=True)
+    big = rid[np.argmax(cnt)]; csize = dict(zip(rid, cnt))
+    sites = {}
+    for s in range(M * M):
+        m = occ[s]
+        if m >= 0: sites.setdefault(m, []).append((s % M, s // M))
+    rods = {0: [], 1: [], 2: []}                      # largest cluster / isolated / other clusters
+    for m, c in sites.items():
+        us = [a for a, _ in c]; vs = [b for _, b in c]
+        if max(us) - min(us) > k or max(vs) - min(vs) > k: continue      # wraps around the torus
+        if min(us) >= W or min(vs) >= W or max(us) >= W or max(vs) >= W: continue
+        p = [xy('kagome', a, b) for a, b in c]
+        a0 = np.array(min(p, key=lambda q: (q[0], q[1]))); a1 = np.array(max(p, key=lambda q: (q[0], q[1])))
+        e = (a1 - a0) / max(np.linalg.norm(a1 - a0), 1e-9) * 0.22
+        cls = 0 if roots[m] == big else (1 if csize[roots[m]] == 1 else 2)
+        rods[cls].append([list(a0 + e), list(a1 - e)])
+    out['fig2'].append(dict(title=f'({lab}) k = {k}, L = {M}\nlargest cluster {res[7]:.2g}; wraps: {"yes" if res[3] else "no"}',
+                            k=k, rods={str(c): v for c, v in rods.items()},
+                            lims=[-1, W + W / 2 + 1, -1, W * R3 / 2 + 1]))
+    print(f'fig2 k={k} L={M}: {sum(len(v) for v in rods.values())} rods in window, largest cluster {res[7]:.3g}', flush=True)
+
+# ---------------- Figure 4: periodic constructions (cases as in F.fig2, drawn by F.draw_construction)
+import constructions as C
+cases = [('kagome, k = 2: hexagon rings', 'kagome', C.kagome_rings(24), 2, 13),
+         ('kagome, k = 3: pinwheels', 'kagome', C.kagome_pinwheels(18), 3, 13),
+         ('kagome, k = 4: staggered rows', 'kagome', C.kagome_bricks(20, 4), 4, 15),
+         ('Lieb, k = 3: rows with single gaps', 'lieb', C.lieb_odd(16, 3), 3, 11)]
+for (t, latname, triple, k, window), lab in zip(cases, 'abcd'):
+    lat, labv, kmers = triple
+    geo = 'kagome' if latname == 'kagome' else 'lieb'
+    segs = []
+    for i, (x, y) in enumerate(lat.sites):
+        if x >= window or y >= window: continue
+        for j, dx, dy in lat.nb[i]:
+            if dx < 0 or (dx == 0 and dy < 0): continue
+            x2, y2 = lat.sites[j]
+            if x2 != x + dx or y2 != y + dy or x2 >= window or y2 >= window: continue
+            segs.append([xy(geo, x, y), xy(geo, x2, y2)])
+    emp = [xy(geo, x, y) for i, (x, y) in enumerate(lat.sites) if labv[i] < 0 and x < window and y < window]
+    dirs = sorted({tuple(d) for d, _ in kmers})
+    rods = []
+    for d, sites in kmers:
+        c = [lat.sites[s] for s in sites]
+        if any(abs(c[j + 1][0] - c[j][0]) > 1 or abs(c[j + 1][1] - c[j][1]) > 1 for j in range(len(c) - 1)): continue
+        if any(x >= window or y >= window for x, y in c): continue
+        rods.append([[xy(geo, x, y) for x, y in c], S.SLOT[dirs.index(tuple(d))]])
+    # add_collection(autolim=True) puts the bonds in the data limits too, as do the scatter/plot artists
+    allx = [p[0] for p in emp] + [p[0] for r, _ in rods for p in r] + [q[0] for sg in segs for q in sg]
+    ally = [p[1] for p in emp] + [p[1] for r, _ in rods for p in r] + [q[1] for sg in segs for q in sg]
+    out['fig4'].append(dict(title=f'({lab}) {t}', segs=segs, sites=[], contacts=[], rods=rods, empties=emp,
+                            notes=[], lims=lims(allx, ally)))
+
+os.makedirs(os.path.dirname(os.path.abspath(sys.argv[1])), exist_ok=True)
+json.dump(out, open(sys.argv[1], 'w'))
+print('geometry written to', sys.argv[1])

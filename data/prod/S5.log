@@ -1,0 +1,34 @@
+S5 a=0.74 M=256 done
+S5 a=0.76 M=256 done
+S5 a=0.78 M=256 done
+S5 a=0.79 M=256 done
+S5 a=0.80 M=256 done
+S5 a=0.81 M=256 done
+S5 a=0.82 M=256 done
+S5 a=0.84 M=256 done
+S5 a=0.86 M=256 done
+S5 a=0.74 M=512 done
+S5 a=0.76 M=512 done
+S5 a=0.78 M=512 done
+S5 a=0.79 M=512 done
+S5 a=0.80 M=512 done
+S5 a=0.81 M=512 done
+S5 a=0.82 M=512 done
+S5 a=0.84 M=512 done
+S5 a=0.86 M=512 done
+S5 a=0.74 M=1024 done
+S5 a=0.76 M=1024 done
+S5 a=0.78 M=1024 done
+S5 a=0.79 M=1024 done
+S5 a=0.80 M=1024 done
+S5 a=0.81 M=1024 done
+S5 a=0.82 M=1024 done
+S5 a=0.84 M=1024 done
+S5 a=0.86 M=1024 done
+S2 finished at Sat Dec 12 02:09:50 CST 2026
+kagome-6-6-0.000000-8192 done 40 samples in 441.3 s
+k6 M8192 extension done
+S5 a=0.80 M=4096 done
+S5 a=0.79 M=4096 done
+S5 a=0.81 M=4096 done
+S5 finished
