@@ -4,14 +4,15 @@ Code and per-sample data for the manuscript *When every contact involves a rod e
 straight rods and jammed states that do not percolate on the kagome and Lieb lattices* (T. Rojas, in preparation for
 J. Stat. Mech.: Theory Exp.).
 
-Archived on Zenodo: [10.5281/zenodo.25126733](https://doi.org/10.5281/zenodo.25126733) (v1.0.0, the version cited in the
-paper); [10.5281/zenodo.25126732](https://doi.org/10.5281/zenodo.25126732) always resolves to the latest version.
+Archived on Zenodo: [10.5281/zenodo.25126732](https://doi.org/10.5281/zenodo.25126732) always resolves to the latest
+version. Versions: v1.1.0 (cited in the paper), which adds the Lieb runs for k = 9 to 19 (stage S2b, `code/prod_S2b.sh`);
+v1.0.0, [10.5281/zenodo.25126733](https://doi.org/10.5281/zenodo.25126733).
 
 Straight rigid k-mers are deposited by random sequential adsorption (isotropic over the lattice's line directions,
 non-overlap the only rule) until the lattice is exactly jammed, and the jammed state is tested for a wrapping cluster on
 periodic tori. On the kagome lattice the jammed state percolates for k ≤ 5, while for every k ≥ 6 tested the
 probability that it wraps falls towards zero as the system grows (finite-size scaling up to 8192 × 8192 grid sites);
-on the Lieb lattice only k = 3 percolates. Controls cover the square, triangular, checkerboard
+on the Lieb lattice only k = 3 percolates among the lengths simulated (k = 2 to 19 and seven lengths from 20 to 128). Controls cover the square, triangular, checkerboard
 and honeycomb (zigzag) lattices and bond needles on the square lattice with and without crossings.
 
 ## Contents

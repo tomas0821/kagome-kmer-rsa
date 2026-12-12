@@ -99,7 +99,8 @@ def fig4(R, outdir):
     ax.legend(ncol=4, fontsize=7.2, loc='lower left', handlelength=1.2, columnspacing=0.5, handletextpad=0.3)
     ax.set_title('(b) kagome', loc='left')
     ax = axs[1, 0]
-    lieb = runs(R, 'lieb', 'S2'); chk = runs(R, 'checkerboard')
+    lieb = {kL: v for kL, v in runs(R, 'lieb', 'S2').items() if kL[0] <= 8}   # k = 9-19 (S2b) are in table 1
+    chk = runs(R, 'checkerboard')
     kl = sorted({k for k, _ in lieb}); rc = S.ramp(len(kl) - 1); j = 0
     for i, k in enumerate(kl):
         Ls = sorted(L for kk, L in lieb if kk == k)

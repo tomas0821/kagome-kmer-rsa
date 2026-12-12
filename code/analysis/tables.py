@@ -8,6 +8,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 from fig_data import runs, ctrl, largest_L, lieb_pc, PCSITE
 
 KSHOW = {2, 3, 4, 5, 6, 7, 8, 12, 16, 32, 64, 128}
+LIEB_ODD = {9, 11}   # odd Lieb lengths above 8 (S2b, cross-model review 2026-12-12): the odd branch percolates most easily
 
 def fmt(x, e=None, d=4):
     if x is None: return '--'
@@ -32,7 +33,7 @@ def main():
     for lat, name in (('kagome', 'kagome'), ('lieb', 'Lieb'), ('checkerboard', 'checkerboard')):
         d = runs(R, lat); big = largest_L(d)
         for k in sorted(big):
-            if k not in KSHOW: continue
+            if k not in KSHOW and not (lat == 'lieb' and k in LIEB_ODD): continue
             v = big[k]; L = max(LL for kk, LL in d if kk == k)
             rows.append((name, k, L, v['n'], v['thJ'], v['thJ_err'], v['thJ'] / PCSITE[lat], v['Re'], v['Re_err'], v['Pmax']))
     hz = largest_L(ctrl(R, 'honey')); dh = ctrl(R, 'honey')
