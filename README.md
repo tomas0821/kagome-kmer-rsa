@@ -5,7 +5,8 @@ straight rods and jammed states that do not percolate on the kagome and Lieb lat
 J. Stat. Mech.: Theory Exp.).
 
 Archived on Zenodo: [10.5281/zenodo.25126732](https://doi.org/10.5281/zenodo.25126732) always resolves to the latest
-version. Versions: v1.1.0 (cited in the paper), which adds the Lieb runs for k = 9 to 19 (stage S2b, `code/prod_S2b.sh`);
+version. Versions: v1.1.0, [10.5281/zenodo.25133059](https://doi.org/10.5281/zenodo.25133059) (cited in the paper),
+which adds the Lieb runs for k = 9 to 19 (stage S2b, `code/prod_S2b.sh`);
 v1.0.0, [10.5281/zenodo.25126733](https://doi.org/10.5281/zenodo.25126733).
 
 Straight rigid k-mers are deposited by random sequential adsorption (isotropic over the lattice's line directions,
