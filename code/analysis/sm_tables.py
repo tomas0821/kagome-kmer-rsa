@@ -1,6 +1,6 @@
 """Supplementary-material tables from the derived JSON files.
  tab_sm_pc.tex       RSA percolation threshold p_c(k): base fit and the variants that set the systematic error
- tab_sm_ratio.tex    large-k limit of the coverage ratios kagome/triangular and Lieb/square
+ tab_sm_ratio.tex    large-k limit of the coverage ratios kagome/triangular and Lieb/square, at equal k and at k/2
  tab_sm_needles.tex  bond needles without crossing: jamming coverage per a; wrapping counts per L for a = 6
  tab_sm_aniso.tex    anisotropic deposition, k = 5 kagome: crossings and scaling collapse
  tab_sm_xi.tex       decay lengths of R_e (kagome k = 6, needles a = 6) for three prefactors (from efold_fit.json)
@@ -8,6 +8,9 @@ usage: sm_tables.py DATA_PROD_DIR OUTDIR"""
 import csv, json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'figs'))
 from fig_data import ctrl, largest_L
+
+RATIO_LABEL = {'kagome/triangular': 'kagome / triangular', 'lieb/square': 'Lieb / square',
+               'kagome/triangular (k/2)': 'kagome($k$) / triangular($k/2$)', 'lieb/square (k/2)': 'Lieb($k$) / square($k/2$)'}
 
 def e(x, err, d=4):
     return f'{x:.{d}f}({round(err * 10 ** d)})'
@@ -31,7 +34,7 @@ def main():
             fits = res['fits']; first = True
             for kmin in sorted({x['kmin'] for x in fits}):
                 l = next(x for x in fits if x['kmin'] == kmin and x['deg'] == 1); q = next(x for x in fits if x['kmin'] == kmin and x['deg'] == 2)
-                f.write(f"{name.replace('/', ' / ').replace('lieb', 'Lieb') if first else ''} & {kmin} & {e(l['r_inf'], l['err'])} & {e(q['r_inf'], q['err'])} & "
+                f.write(f"{RATIO_LABEL[name] if first else ''} & {kmin} & {e(l['r_inf'], l['err'])} & {e(q['r_inf'], q['err'])} & "
                         f"{l['chi2']:.1f}/{l['dof']}, {q['chi2']:.1f}/{q['dof']} \\\\\n"); first = False
             f.write('\\midrule\n' if name != list(Q)[-1] else '')
         f.write('\\bottomrule\n\\end{tabular}\n')

@@ -5,8 +5,10 @@ straight rods and jammed states that do not percolate on the kagome and Lieb lat
 J. Stat. Mech.: Theory Exp.).
 
 Archived on Zenodo: [10.5281/zenodo.25126732](https://doi.org/10.5281/zenodo.25126732) always resolves to the latest
-version. Versions: v1.1.0, [10.5281/zenodo.25133059](https://doi.org/10.5281/zenodo.25133059) (cited in the paper),
-which adds the Lieb runs for k = 9 to 19 (stage S2b, `code/prod_S2b.sh`);
+version. Versions: v1.2.0 (cited in the paper), which adds the coverage ratios with the parent lattice at k/2
+(`analysis/ratio_fit.py`, figure 6(c), table S3) and the sensitivity of the decay-length fits
+(`analysis/efold_sens.py`); v1.1.0, [10.5281/zenodo.25133059](https://doi.org/10.5281/zenodo.25133059), which adds the
+Lieb runs for k = 9 to 19 (stage S2b, `code/prod_S2b.sh`);
 v1.0.0, [10.5281/zenodo.25126733](https://doi.org/10.5281/zenodo.25126733).
 
 Straight rigid k-mers are deposited by random sequential adsorption (isotropic over the lattice's line directions,
@@ -23,7 +25,7 @@ and honeycomb (zigzag) lattices and bond needles on the square lattice with and 
 | `code/kmer_rsa.py` | RSA to exact jamming (random attempts, then exponential clocks over all available placements); Newman–Ziff union-find with displacement vectors for wrapping; cluster statistics |
 | `code/run.py` | resumable parallel driver, one CSV row per sample |
 | `code/cf2.py`, `honey.py`, `dil.py`, `kp.py`, `ctrl.py`, `contacts.py`, `s5.py`, `site_pc.py` | control models and observables: cross-wrapping classes, honeycomb zigzag rods, random dilution, bond needles, control lattices, contact statistics, anisotropic deposition, site thresholds |
-| `code/theory/` | exact periodic constructions (Propositions of the paper); `verify_constructions.py` checks them |
+| `code/theory/` | exact periodic constructions (section 4 of the paper); `verify_constructions.py` checks them |
 | `code/xcheck.py`, `validate.py`, `t_honey.py`, `t_cf2.py`, `indep_dimer.py` | tests: union-find against breadth-first search, literature values, an independent dimer code |
 | `code/prod_S*.sh` | the production stages exactly as run |
 | `code/analysis/` | summaries, fits and tables |
@@ -44,7 +46,7 @@ the remaining columns are diagnostics described in `code/kmer_rsa.py`.
 the 60° kagome torus. Cross-wrapping is computed separately by `code/cf2.py`.
 
 Derived files: `summary.json` (from `analysis/collect.py`), `pc_fit.json`, `s5_fit.json`, `ratio_fit.json`,
-`efold_fit.json`, `firstwrap_check.json`. Planning-phase exploration runs are not included and were never pooled with
+`efold_fit.json`, `efold_sens.json`, `firstwrap_check.json`. Planning-phase exploration runs are not included and were never pooled with
 these data.
 
 ## Reproducing
@@ -62,6 +64,10 @@ python run.py kagome 6 6 0 2048 400 6 ../data/prod/S2/kagome_k6_M2048.csv --nocf
 bash prod_S2.sh                                                                  # a full stage (see each script)
 python analysis/collect.py ../data/prod ../data/prod/summary.json
 python analysis/pc_fit.py ../data/prod ../data/prod/pc_fit.json
+python analysis/ratio_fit.py ../data/prod/summary.json ../data/prod/ratio_fit.json
+python analysis/efold_fit.py ../data/prod/summary.json ../data/prod/efold_fit.json
+python analysis/efold_sens.py ../data/prod/summary.json ../data/prod/efold_sens.json
+python analysis/s5_fit.py ../data/prod ../data/prod/s5_fit.json ../figures
 python analysis/tables.py ../data/prod/summary.json ../tables
 python analysis/sm_tables.py ../data/prod ../tables
 python figs/fig_data.py ../data/prod/summary.json ../figures

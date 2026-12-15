@@ -166,8 +166,16 @@ def fig5(R, outdir):
         if ks:
             ax.plot([1 / k for k in ks], [a[k]['thJ'] / b[k]['thJ'] for k in ks], marker=m, color=c, lw=1.0, ms=3.5,
                     label=f'{LABEL[num]} / {LABEL[den]}')
+        # parent lattice at k/2: parallel lines are twice as far apart on the kagome and Lieb lattices
+        kh = sorted(k for k in a if k >= 4 and k % 2 == 0 and k // 2 in b)
+        if kh:
+            ax.plot([1 / k for k in kh], [a[k]['thJ'] / b[k // 2]['thJ'] for k in kh], marker=m, color=c, lw=0.8, ls='--',
+                    ms=3.5, mfc='white')
     ax.axhline(2 / 3, color=S.INK2, lw=0.8, ls=':'); ax.text(0.40, 2 / 3 + 0.006, '2/3', fontsize=7.5, color=S.INK2)
-    ax.set_xlabel('1/k'); ax.set_ylabel('ratio of $\\theta_J$'); ax.set_ylim(0.655, 1.045); ax.legend(fontsize=7.2, loc='upper left'); ax.set_title('(c)', loc='left')
+    from matplotlib.lines import Line2D
+    h, l = ax.get_legend_handles_labels()
+    h.append(Line2D([], [], color=S.INK2, marker='o', mfc='white', ms=3.5, lw=0.8, ls='--')); l.append('parent at $k/2$')
+    ax.set_xlabel('1/k'); ax.set_ylabel('ratio of $\\theta_J$'); ax.set_ylim(0.645, 1.045); ax.legend(h, l, fontsize=7.2, loc='upper left'); ax.set_title('(c)', loc='left')
     fig.tight_layout()
     for ext in ('pdf', 'png'): fig.savefig(os.path.join(outdir, f'fig6_coverage.{ext}'))
     plt.close(fig)
