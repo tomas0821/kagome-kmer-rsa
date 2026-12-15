@@ -5,7 +5,8 @@ straight rods and jammed states that do not percolate on the kagome and Lieb lat
 J. Stat. Mech.: Theory Exp.).
 
 Archived on Zenodo: [10.5281/zenodo.25126732](https://doi.org/10.5281/zenodo.25126732) always resolves to the latest
-version. Versions: v1.2.0 (cited in the paper), which adds the coverage ratios with the parent lattice at k/2
+version. Versions: v1.2.0, [10.5281/zenodo.25260566](https://doi.org/10.5281/zenodo.25260566) (cited in the paper),
+which adds the coverage ratios with the parent lattice at k/2
 (`analysis/ratio_fit.py`, figure 6(c), table S3) and the sensitivity of the decay-length fits
 (`analysis/efold_sens.py`); v1.1.0, [10.5281/zenodo.25133059](https://doi.org/10.5281/zenodo.25133059), which adds the
 Lieb runs for k = 9 to 19 (stage S2b, `code/prod_S2b.sh`);
