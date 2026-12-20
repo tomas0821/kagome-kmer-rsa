@@ -1,7 +1,8 @@
 """Collect every production CSV into one summary JSON (means and standard errors per lattice/model, k, L).
 usage: collect.py DATA_PROD_DIR OUT.json
-Reads S1/ and S2/ (run.py format: theta_J, theta_wrap_e, wrap_e, Pmax, ...), S4/ (ctrl.py format: honey, dilrand,
-dilord, kpno, kpcross), S4/site_pc.csv and S4/contacts_M512.txt."""
+Reads S1/, S2/, S5/, S6/ and S9/ (run.py format: theta_J, theta_wrap_e, wrap_e, Pmax, ...; S9 is kclust.py, which
+adds cluster statistics; its reproductions of S2 samples in S9/clust/ are not read here), S4/ (ctrl.py format: honey,
+dilrand, dilord, kpno, kpcross), S4/site_pc.csv, S4/contacts_M512.txt and S9/contacts_kp_M512.txt (bond needles)."""
 import csv, glob, json, os, re, sys
 import numpy as np
 
@@ -43,7 +44,7 @@ def read_ctrl(path):
 
 def main():
     D = sys.argv[1]; res = {'run': {}, 'ctrl': {}, 'site_pc': [], 'contacts': []}
-    for stage in ('S1', 'S2', 'S5', 'S6'):
+    for stage in ('S1', 'S2', 'S5', 'S6', 'S9'):
         for p in sorted(glob.glob(os.path.join(D, stage, '*.csv'))):
             m = re.match(r'(\w+?)_k(\d+)_M(\d+)(?:_a([\d.]+))?\.csv', os.path.basename(p))
             if not m: continue
@@ -60,8 +61,9 @@ def main():
         for line in open(sp):
             lat, M, p, ns, R, e = line.strip().split(',')
             res['site_pc'].append(dict(lat=lat, M=int(M), p=float(p), n=int(ns), Re=float(R), err=float(e)))
-    cp = os.path.join(D, 'S4', 'contacts_M512.txt')
-    if os.path.exists(cp):
+    pat = None
+    for cp in (os.path.join(D, 'S4', 'contacts_M512.txt'), os.path.join(D, 'S9', 'contacts_kp_M512.txt')):
+        if not os.path.exists(cp): continue
         pat = re.compile(r'(\w+)\s+k=\s*(\d+) contacts/kmer: collinear ([\d.]+)\s+lateral ([\d.]+)\s+crossing ([\d.]+)\s+total ([\d.]+)\s+isolated ([\d.]+)\s+<z2>/<z> ([\d.]+)')
         for line in open(cp):
             m = pat.search(line)

@@ -185,12 +185,12 @@ def fig6(R, outdir):
     C = R['contacts']
     for j, (field, ylab) in enumerate((('total', 'k-mers in contact'), ('isolated', 'fraction isolated'))):
         ax = axs[j]
-        for lat in ['kagome', 'lieb', 'checkerboard', 'triangular', 'square']:
+        for lat in ['kagome', 'lieb', 'checkerboard', 'triangular', 'square', 'kpno']:     # kpno: x = needle length a
             rows = sorted([r for r in C if r['lat'] == lat], key=lambda r: r['k'])
             if rows:
                 ax.plot([r['k'] for r in rows], [r[field] for r in rows], marker=MK[lat], color=COL[lat], lw=1.0,
-                        ms=3.2, label=LABEL[lat])
-        ax.set_xscale('log', base=2); ax.set_xlabel('k'); ax.set_ylabel(ylab)
+                        ms=3.6 if lat == 'kpno' else 3.2, label=SHORT.get(lat, LABEL[lat]) if lat == 'kpno' else LABEL[lat])
+        ax.set_xscale('log', base=2); ax.set_xlabel('k (or a)'); ax.set_ylabel(ylab)
         ax.set_title(f'({"ab"[j]})', loc='left')
         if j == 0:
             ax.axhline(2, color=S.INK2, lw=0.7, ls=':'); ax.set_ylim(0, 11)

@@ -3392,6 +3392,19 @@
    "thw_err": 0.0009114877122772016,
    "n_wrapped_during": 50,
    "sec": 0.24080000000000001
+  },
+  "S9:kagome:6:16384": {
+   "n": 100,
+   "thJ": 0.5884370259999999,
+   "thJ_err": 2.846375196205953e-06,
+   "Re": 0.0,
+   "Re_err": 0.01,
+   "Pmax": 0.010884914790000002,
+   "Pmax_err": 0.0002911160382767198,
+   "thw": null,
+   "thw_err": null,
+   "n_wrapped_during": 0,
+   "sec": 257.2453
   }
  },
  "ctrl": {
@@ -5100,6 +5113,166 @@
    "total": 7.634,
    "isolated": 0.0018,
    "kappa": 16.397
+  },
+  {
+   "lat": "kpno",
+   "k": 2,
+   "collinear": 1.077,
+   "lateral": 0.0,
+   "crossing": 3.431,
+   "total": 4.508,
+   "isolated": 0.0,
+   "kappa": 4.768
+  },
+  {
+   "lat": "kpno",
+   "k": 3,
+   "collinear": 0.602,
+   "lateral": 0.0,
+   "crossing": 2.952,
+   "total": 3.554,
+   "isolated": 0.003,
+   "kappa": 4.057
+  },
+  {
+   "lat": "kpno",
+   "k": 4,
+   "collinear": 0.403,
+   "lateral": 0.0,
+   "crossing": 2.51,
+   "total": 2.913,
+   "isolated": 0.0222,
+   "kappa": 3.673
+  },
+  {
+   "lat": "kpno",
+   "k": 5,
+   "collinear": 0.311,
+   "lateral": 0.0,
+   "crossing": 2.146,
+   "total": 2.457,
+   "isolated": 0.061,
+   "kappa": 3.44
+  },
+  {
+   "lat": "kpno",
+   "k": 6,
+   "collinear": 0.259,
+   "lateral": 0.0,
+   "crossing": 1.871,
+   "total": 2.13,
+   "isolated": 0.1104,
+   "kappa": 3.302
+  },
+  {
+   "lat": "kpno",
+   "k": 7,
+   "collinear": 0.231,
+   "lateral": 0.0,
+   "crossing": 1.656,
+   "total": 1.887,
+   "isolated": 0.1594,
+   "kappa": 3.209
+  },
+  {
+   "lat": "kpno",
+   "k": 8,
+   "collinear": 0.205,
+   "lateral": 0.0,
+   "crossing": 1.494,
+   "total": 1.7,
+   "isolated": 0.2049,
+   "kappa": 3.136
+  },
+  {
+   "lat": "kpno",
+   "k": 10,
+   "collinear": 0.173,
+   "lateral": 0.0,
+   "crossing": 1.25,
+   "total": 1.424,
+   "isolated": 0.2873,
+   "kappa": 3.059
+  },
+  {
+   "lat": "kpno",
+   "k": 12,
+   "collinear": 0.156,
+   "lateral": 0.0,
+   "crossing": 1.093,
+   "total": 1.249,
+   "isolated": 0.3495,
+   "kappa": 3.071
+  },
+  {
+   "lat": "kpno",
+   "k": 16,
+   "collinear": 0.129,
+   "lateral": 0.0,
+   "crossing": 0.863,
+   "total": 0.992,
+   "isolated": 0.4515,
+   "kappa": 3.027
+  },
+  {
+   "lat": "kpcross",
+   "k": 2,
+   "collinear": 1.374,
+   "lateral": 0.0,
+   "crossing": 3.891,
+   "total": 5.265,
+   "isolated": 0.0,
+   "kappa": 5.468
+  },
+  {
+   "lat": "kpcross",
+   "k": 4,
+   "collinear": 0.9,
+   "lateral": 0.0,
+   "crossing": 5.024,
+   "total": 5.925,
+   "isolated": 0.0,
+   "kappa": 6.161
+  },
+  {
+   "lat": "kpcross",
+   "k": 6,
+   "collinear": 0.692,
+   "lateral": 0.0,
+   "crossing": 6.41,
+   "total": 7.101,
+   "isolated": 0.0,
+   "kappa": 7.334
+  },
+  {
+   "lat": "kpcross",
+   "k": 8,
+   "collinear": 0.569,
+   "lateral": 0.0,
+   "crossing": 7.852,
+   "total": 8.42,
+   "isolated": 0.0,
+   "kappa": 8.649
+  },
+  {
+   "lat": "kpcross",
+   "k": 16,
+   "collinear": 0.347,
+   "lateral": 0.0,
+   "crossing": 13.758,
+   "total": 14.105,
+   "isolated": 0.0,
+   "kappa": 14.332
+  },
+  {
+   "lat": "kpcross",
+   "k": 32,
+   "collinear": 0.208,
+   "lateral": 0.0,
+   "crossing": 25.677,
+   "total": 25.884,
+   "isolated": 0.0,
+   "kappa": 26.118
   }
  ]
 }

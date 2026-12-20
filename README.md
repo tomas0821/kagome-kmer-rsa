@@ -1,12 +1,13 @@
 # Straight k-mer random sequential adsorption on the kagome and Lieb lattices: code and data
 
-Code and per-sample data for the manuscript *When every contact involves a rod end: random sequential adsorption of
-straight rods and jammed states that do not percolate on the kagome and Lieb lattices* (T. Rojas, in preparation for
-J. Stat. Mech.: Theory Exp.).
+Code and per-sample data for the manuscript *Jammed states of straight rods that do not percolate: random sequential
+adsorption on the kagome and Lieb lattices* (T. Rojas, in preparation for J. Stat. Mech.: Theory Exp.).
 
 Archived on Zenodo: [10.5281/zenodo.25126732](https://doi.org/10.5281/zenodo.25126732) always resolves to the latest
-version. Versions: v1.2.0, [10.5281/zenodo.25260566](https://doi.org/10.5281/zenodo.25260566) (cited in the paper),
-which adds the coverage ratios with the parent lattice at k/2
+version. Versions: v1.3.0 (cited in the paper), which adds stage S9 (`code/prod_S9.sh`): kagome k = 6 at
+L = 16384, cluster statistics of the k = 6 jammed state that do not use wrapping (`kclust.py`, `analysis/clust_fit.py`,
+table S4, figure S1) and the contact degree of bond needles (`kp_contacts.py`, figure 5(a), (b)); v1.2.0,
+[10.5281/zenodo.25260566](https://doi.org/10.5281/zenodo.25260566), which adds the coverage ratios with the parent lattice at k/2
 (`analysis/ratio_fit.py`, figure 6(c), table S3) and the sensitivity of the decay-length fits
 (`analysis/efold_sens.py`); v1.1.0, [10.5281/zenodo.25133059](https://doi.org/10.5281/zenodo.25133059), which adds the
 Lieb runs for k = 9 to 19 (stage S2b, `code/prod_S2b.sh`);
@@ -15,7 +16,8 @@ v1.0.0, [10.5281/zenodo.25126733](https://doi.org/10.5281/zenodo.25126733).
 Straight rigid k-mers are deposited by random sequential adsorption (isotropic over the lattice's line directions,
 non-overlap the only rule) until the lattice is exactly jammed, and the jammed state is tested for a wrapping cluster on
 periodic tori. On the kagome lattice the jammed state percolates for k ≤ 5, while for every k ≥ 6 tested the
-probability that it wraps falls towards zero as the system grows (finite-size scaling up to 8192 × 8192 grid sites);
+probability that it wraps falls towards zero as the system grows (finite-size scaling up to 8192 × 8192 grid sites,
+and 16384 × 16384 for k = 6);
 on the Lieb lattice only k = 3 percolates among the lengths simulated (k = 2 to 19 and seven lengths from 20 to 128). Controls cover the square, triangular, checkerboard
 and honeycomb (zigzag) lattices and bond needles on the square lattice with and without crossings.
 
@@ -26,11 +28,12 @@ and honeycomb (zigzag) lattices and bond needles on the square lattice with and 
 | `code/kmer_rsa.py` | RSA to exact jamming (random attempts, then exponential clocks over all available placements); Newman–Ziff union-find with displacement vectors for wrapping; cluster statistics |
 | `code/run.py` | resumable parallel driver, one CSV row per sample |
 | `code/cf2.py`, `honey.py`, `dil.py`, `kp.py`, `ctrl.py`, `contacts.py`, `s5.py`, `site_pc.py` | control models and observables: cross-wrapping classes, honeycomb zigzag rods, random dilution, bond needles, control lattices, contact statistics, anisotropic deposition, site thresholds |
+| `code/kclust.py`, `kp_contacts.py` | stage S9: cluster statistics of the jammed state (mean size of the finite clusters, second-moment correlation length, cluster-size histogram; same seeds as `run.py`, so the same samples), and contact statistics of jammed bond needles |
 | `code/theory/` | exact periodic constructions (section 4 of the paper); `verify_constructions.py` checks them |
 | `code/xcheck.py`, `validate.py`, `t_honey.py`, `t_cf2.py`, `indep_dimer.py` | tests: union-find against breadth-first search, literature values, an independent dimer code |
 | `code/prod_S*.sh` | the production stages exactly as run |
 | `code/analysis/` | summaries, fits and tables |
-| `code/figs/` | figures: `fig_data.py` (data plots), `fig_schematic.py` (vector versions of Figs. 1, 2, 4), `fig_ovito.sh` (OVITO renders of Figs. 1, 2, 4 used in the paper) |
+| `code/figs/` | figures: `fig_data.py` (data plots), `fig_sm.py` (figure S1), `fig_schematic.py` (vector versions of Figs. 1, 2, 4), `fig_ovito.sh` (OVITO renders of Figs. 1, 2, 4 used in the paper) |
 | `data/prod/` | per-sample production data, stage by stage, with the derived JSON files and `code_hashes.txt` per stage |
 | `figures/`, `tables/` | the paper's figures and LaTeX tables as generated |
 
@@ -47,7 +50,13 @@ the remaining columns are diagnostics described in `code/kmer_rsa.py`.
 the 60° kagome torus. Cross-wrapping is computed separately by `code/cf2.py`.
 
 Derived files: `summary.json` (from `analysis/collect.py`), `pc_fit.json`, `s5_fit.json`, `ratio_fit.json`,
-`efold_fit.json`, `efold_sens.json`, `firstwrap_check.json`. Planning-phase exploration runs are not included and were never pooled with
+`efold_fit.json`, `efold_sens.json`, `firstwrap_check.json`, `clust_fit.json`.
+
+Stage S9 files (`kclust.py`) carry the same columns plus `chi` (sum of s² over the clusters other than the largest,
+per site), `m2`, `r2` (sums of s² and s²R_s² over the clusters that do not wrap; R_s is the radius of gyration in
+lattice spacings), `m2x`, `r2x` (the same without the largest cluster), `nwrapc`, `smax`, `nclus` and `hist` (cluster
+counts in bins 2^b ≤ s < 2^(b+1) sites, largest excluded, separated by `;`). The second-moment correlation length is
+ξ₂² = Σ r2 / (2 Σ m2). `S9/clust/` recomputes S2 samples (same seeds); `S9/kagome_k6_M16384.csv` is new. Planning-phase exploration runs are not included and were never pooled with
 these data.
 
 ## Reproducing
@@ -68,10 +77,12 @@ python analysis/pc_fit.py ../data/prod ../data/prod/pc_fit.json
 python analysis/ratio_fit.py ../data/prod/summary.json ../data/prod/ratio_fit.json
 python analysis/efold_fit.py ../data/prod/summary.json ../data/prod/efold_fit.json
 python analysis/efold_sens.py ../data/prod/summary.json ../data/prod/efold_sens.json
+python analysis/clust_fit.py ../data/prod ../data/prod/clust_fit.json
 python analysis/s5_fit.py ../data/prod ../data/prod/s5_fit.json ../figures
 python analysis/tables.py ../data/prod/summary.json ../tables
 python analysis/sm_tables.py ../data/prod ../tables
 python figs/fig_data.py ../data/prod/summary.json ../figures
+python figs/fig_sm.py ../data/prod/clust_fit.json ../figures
 bash figs/fig_ovito.sh            # Figs. 1, 2, 4 (set PY_SIM, PY_OVITO, OVITO_LIBGL for your machine)
 ```
 

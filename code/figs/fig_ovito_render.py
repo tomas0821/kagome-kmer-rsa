@@ -23,8 +23,8 @@ def rgb(h): return [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
 # point sizes of the vector figures in fig_schematic.py: line widths, and scatter diameters sqrt(s)
 SPEC = {'fig1': dict(name='fig1_lattices', figsize=(6.6, 4.6), grid=(2, 3), adjust=dict(wspace=0.08, hspace=0.32),
                      tfs=8.0, lat=0.8, site=2.0, contact=2.2, rod=3.2, bead=4.0),
-        'fig2': dict(name='fig2_snapshots', figsize=(7.0, 2.55), grid=(1, 3), adjust=dict(wspace=0.05, bottom=0.12),
-                     tfs=7.4, rod={3: 1.5, 6: 1.1, 16: 0.7}),
+        'fig2': dict(name='fig2_snapshots', figsize=(7.0, 3.4), grid=(2, 3), adjust=dict(wspace=0.05, hspace=0.14, bottom=0.06, top=0.93),
+                     tfs=7.4, rod=[1.5, 1.1, 0.7, 1.5, 1.5, 1.5]),         # per panel; Lieb panels at the scale of (a)
         'fig4': dict(name='fig4_constructions', figsize=(6.0, 5.0), grid=(2, 2), adjust=dict(wspace=0.08, hspace=0.18),
                      tfs=7.6, lat=0.7, site=0, contact=0, rod=3.0, bead=3.0 * 1.15)}
 CLS = {'0': S.SLOT[0], '2': S.INK2, '1': S.GRAY}          # fig2: largest cluster / other clusters / isolated
@@ -80,7 +80,7 @@ def render(pipes, lims, ptu, fname):
 def scene(fig_id, p, ptu, spec):
     r = lambda pt: pt / 2 / ptu                             # width or diameter in points -> radius in lattice units
     if fig_id == 'fig2':
-        rr = r(spec['rod'][p['k']])
+        rr = r(spec['rod'][p['i']])
         return [rods(p['rods']['1'], rr, CLS['1'], 0.0), rods(p['rods']['2'], rr, CLS['2'], 0.0),
                 rods(p['rods']['0'], rr, CLS['0'], 0.3)]
     pipes = [network([], p['segs'], r(spec['lat']), S.LIGHT, 0.0, 2 * r(spec['lat']))]
@@ -100,6 +100,7 @@ for fig_id in ('fig1', 'fig2', 'fig4'):
         x0, x1, y0, y1 = p['lims']; ax.set_xlim(x0, x1); ax.set_ylim(y0, y1); ax.set_aspect('equal'); ax.axis('off')
     fig.canvas.draw()                                       # apply the equal-aspect box adjustment
     for i, (ax, p) in enumerate(zip(axs.flat, panels)):
+        p['i'] = i
         bb = ax.get_window_extent(); x0, x1, y0, y1 = p['lims']
         ptu = min(bb.width / fig.dpi * 72 / (x1 - x0), bb.height / fig.dpi * 72 / (y1 - y0))
         f = os.path.join(work, f'{fig_id}_panel{i}.png')

@@ -4,6 +4,7 @@
  tab_sm_needles.tex  bond needles without crossing: jamming coverage per a; wrapping counts per L for a = 6
  tab_sm_aniso.tex    anisotropic deposition, k = 5 kagome: crossings and scaling collapse
  tab_sm_xi.tex       decay lengths of R_e (kagome k = 6, needles a = 6) for three prefactors (from efold_fit.json)
+ tab_sm_clust.tex    cluster statistics of the kagome k = 6 jammed state, stage S9 (from clust_fit.json)
 usage: sm_tables.py DATA_PROD_DIR OUTDIR"""
 import csv, json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'figs'))
@@ -76,10 +77,24 @@ def main():
                 '(spacings) \\\\\n\\midrule\n')
         for c, lab in (('c=0', '$1$'), ('c=0.5', '$L^{1/2}$'), ('c=1', '$L$')):
             kf, nf = X['kagome_k6']['fits'][c], X['kpno_a6']['fits'][c]
-            f.write(f"{lab} & {kf['xi']:.0f} ({kf['ci95'][0]:.0f}--{kf['ci95'][1]:.0f}), $p = {kf['p_value']:.2g}$ & "
-                    f"{nf['xi']:.0f} ({nf['ci95'][0]:.0f}--{nf['ci95'][1]:.0f}), $p = {nf['p_value']:.2g}$ & "
+            pf = lambda q: f'{q:.3f}' if q >= 0.95 else f'{q:.2g}'        # 0.9965 would print as 1 with .2g
+            f.write(f"{lab} & {kf['xi']:.0f} ({kf['ci95'][0]:.0f}--{kf['ci95'][1]:.0f}), $p = {pf(kf['p_value'])}$ & "
+                    f"{nf['xi']:.0f} ({nf['ci95'][0]:.0f}--{nf['ci95'][1]:.0f}), $p = {pf(nf['p_value'])}$ & "
                     f"{nf['xi_spacings']:.0f} \\\\\n")
         f.write('\\bottomrule\n\\end{tabular}\n')
+    cp = os.path.join(D, 'clust_fit.json')
+    if os.path.exists(cp):
+        C = json.load(open(cp))
+        ee = lambda x, err, d: e(x, err, d) if err == err else f'{x:.{d}f}'      # no error with a single sample
+        with open(os.path.join(out, 'tab_sm_clust.tex'), 'w') as f:
+            f.write('\\begin{tabular}{rrrlllll}\n\\toprule\n$L$ & $n$ & wrap & $P_{\\max}$ & $s_{\\max}$ ($10^5$ sites) & '
+                    "$\\chi'$ ($10^3$ sites) & $\\xi_2$ & $\\xi_2$, largest excluded \\\\\n\\midrule\n")
+            for L in sorted(C['sizes'], key=int):
+                c = C['sizes'][L]
+                f.write(f"{L} & {c['n']} & {c['wraps']} & {ee(c['Pmax'], c['Pmax_err'], 4)} & "
+                        f"{ee(c['smax'] / 1e5, c['smax_err'] / 1e5, 2)} & {ee(c['chi'] / 1e3, c['chi_err'] / 1e3, 1)} & "
+                        f"{c['xi2']:.0f}({c['xi2_err']:.0f}) & {c['xi2_nolargest']:.0f}({c['xi2_nolargest_err']:.0f}) \\\\\n")
+            f.write('\\bottomrule\n\\end{tabular}\n')
     print('ok')
 
 if __name__ == '__main__':

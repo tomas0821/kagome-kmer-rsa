@@ -1,0 +1,16 @@
+kpno       k=  2 contacts/kmer: collinear 1.077  lateral 0.000  crossing 3.431  total 4.508  isolated 0.0000  <z2>/<z> 4.768  coverage 0.7506
+kpno       k=  3 contacts/kmer: collinear 0.602  lateral 0.000  crossing 2.952  total 3.554  isolated 0.0030  <z2>/<z> 4.057  coverage 0.5907
+kpno       k=  4 contacts/kmer: collinear 0.403  lateral 0.000  crossing 2.510  total 2.913  isolated 0.0222  <z2>/<z> 3.673  coverage 0.5108
+kpno       k=  5 contacts/kmer: collinear 0.311  lateral 0.000  crossing 2.146  total 2.457  isolated 0.0610  <z2>/<z> 3.440  coverage 0.4667
+kpno       k=  6 contacts/kmer: collinear 0.259  lateral 0.000  crossing 1.871  total 2.130  isolated 0.1104  <z2>/<z> 3.302  coverage 0.4401
+kpno       k=  7 contacts/kmer: collinear 0.231  lateral 0.000  crossing 1.656  total 1.887  isolated 0.1594  <z2>/<z> 3.209  coverage 0.4225
+kpno       k=  8 contacts/kmer: collinear 0.205  lateral 0.000  crossing 1.494  total 1.700  isolated 0.2049  <z2>/<z> 3.136  coverage 0.4099
+kpno       k= 10 contacts/kmer: collinear 0.173  lateral 0.000  crossing 1.250  total 1.424  isolated 0.2873  <z2>/<z> 3.059  coverage 0.3929
+kpno       k= 12 contacts/kmer: collinear 0.156  lateral 0.000  crossing 1.093  total 1.249  isolated 0.3495  <z2>/<z> 3.071  coverage 0.3832
+kpno       k= 16 contacts/kmer: collinear 0.129  lateral 0.000  crossing 0.863  total 0.992  isolated 0.4515  <z2>/<z> 3.027  coverage 0.3698
+kpcross    k=  2 contacts/kmer: collinear 1.374  lateral 0.000  crossing 3.891  total 5.265  isolated 0.0000  <z2>/<z> 5.468  coverage 0.8647
+kpcross    k=  4 contacts/kmer: collinear 0.900  lateral 0.000  crossing 5.024  total 5.925  isolated 0.0000  <z2>/<z> 6.161  coverage 0.8039
+kpcross    k=  6 contacts/kmer: collinear 0.692  lateral 0.000  crossing 6.410  total 7.101  isolated 0.0000  <z2>/<z> 7.334  coverage 0.7847
+kpcross    k=  8 contacts/kmer: collinear 0.569  lateral 0.000  crossing 7.852  total 8.420  isolated 0.0000  <z2>/<z> 8.649  coverage 0.7756
+kpcross    k= 16 contacts/kmer: collinear 0.347  lateral 0.000  crossing 13.758  total 14.105  isolated 0.0000  <z2>/<z> 14.332  coverage 0.7616
+kpcross    k= 32 contacts/kmer: collinear 0.208  lateral 0.000  crossing 25.677  total 25.884  isolated 0.0000  <z2>/<z> 26.118  coverage 0.7544

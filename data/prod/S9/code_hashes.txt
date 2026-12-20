@@ -1,0 +1,8 @@
+007adfa1511394ca35d9671b228db007f5d1012a99f311260093f60461a9a75b  kmer_rsa.py
+8d25dd065549bb1add460ac92874aba7b491a4154bac4d1bcc90cbd6184f5953  kclust.py
+5fbed081c2f4a004a834a0a522a146e2afd6b720e75ef11cb33bc3dee4d26902  kp.py
+21a61667f8e79e54958a07cb8560c28ced156d26e5dfde519e0f30a881921abe  kp_contacts.py
+22180ddf331e4cb879c2812186e35bb929c0a04b4d9a35d12f40a742361cc722  contacts.py
+# 2026-12-19, after the run: kclust.py docstring line 10 corrected (xi_2 normalisation; no code change)
+# kclust.py used for the run: 8d25dd065549bb1add460ac92874aba7b491a4154bac4d1bcc90cbd6184f5953
+aa715cd0fac232fdfc6226f6dc62fe45fbac5aa51c5347381707139f7d03e092  kclust.py (docstring corrected)

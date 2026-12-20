@@ -43,10 +43,14 @@ for (title, lat, n, A, B), lab in zip(cases, 'abcdef'):
                             rods=[[r, c] for r, c in rods], empties=[], notes=notes, lims=lims(allx, ally)))
 
 # ---------------- Figure 2: jammed snapshots (cases, seed scan and median rule as in F.fig3)
-L = K.LATS['kagome']
+# Row 1 (kagome) as in F.fig3. Row 2 (Lieb k = 3, 4, 5; added 2026-12-19, OVITO version only) uses the same rule on the
+# S2 Lieb samples at L = 256, in a 56 x 32 window, the width and aspect of the kagome panels.
 prod = os.path.join(HERE, '..', '..', 'data', 'prod', 'S2')
-for (k, M, seed, W), lab in zip([(3, 128, 3101, 36), (6, 256, 3106, 60), (16, 512, 3116, 128)], 'abc'):
-    med = float(np.median([float(r['Pmax']) for r in csv.DictReader(open(os.path.join(prod, f'kagome_k{k}_M{M}.csv')))]))
+fig2cases = [('kagome', 3, 128, 3101, 36, 36), ('kagome', 6, 256, 3106, 60, 60), ('kagome', 16, 512, 3116, 128, 128),
+             ('lieb', 3, 256, 3203, 56, 32), ('lieb', 4, 256, 3204, 56, 32), ('lieb', 5, 256, 3205, 56, 32)]
+for (lat, k, M, seed, Wu, Wv), lab in zip(fig2cases, 'abcdef'):
+    L = K.LATS[lat]
+    med = float(np.median([float(r['Pmax']) for r in csv.DictReader(open(os.path.join(prod, f'{lat}_k{k}_M{M}.csv')))]))
     best = None
     for sd in range(seed, seed + 30):
         o = K.sample_full(L, M, k, k, 0.0, -1.0, sd, 3.0, False)
@@ -64,16 +68,17 @@ for (k, M, seed, W), lab in zip([(3, 128, 3101, 36), (6, 256, 3106, 60), (16, 51
     for m, c in sites.items():
         us = [a for a, _ in c]; vs = [b for _, b in c]
         if max(us) - min(us) > k or max(vs) - min(vs) > k: continue      # wraps around the torus
-        if min(us) >= W or min(vs) >= W or max(us) >= W or max(vs) >= W: continue
-        p = [xy('kagome', a, b) for a, b in c]
+        if min(us) >= Wu or min(vs) >= Wv or max(us) >= Wu or max(vs) >= Wv: continue
+        p = [xy(lat, a, b) for a, b in c]
         a0 = np.array(min(p, key=lambda q: (q[0], q[1]))); a1 = np.array(max(p, key=lambda q: (q[0], q[1])))
         e = (a1 - a0) / max(np.linalg.norm(a1 - a0), 1e-9) * 0.22
         cls = 0 if roots[m] == big else (1 if csize[roots[m]] == 1 else 2)
         rods[cls].append([list(a0 + e), list(a1 - e)])
-    out['fig2'].append(dict(title=f'({lab}) k = {k}, L = {M}\nlargest cluster {res[7]:.2g}; wraps: {"yes" if res[3] else "no"}',
-                            k=k, rods={str(c): v for c, v in rods.items()},
-                            lims=[-1, W + W / 2 + 1, -1, W * R3 / 2 + 1]))
-    print(f'fig2 k={k} L={M}: {sum(len(v) for v in rods.values())} rods in window, largest cluster {res[7]:.3g}', flush=True)
+    lm = [-1, Wu + Wu / 2 + 1, -1, Wu * R3 / 2 + 1] if lat == 'kagome' else [-1, Wu, -1, Wv]
+    name = 'kagome' if lat == 'kagome' else 'Lieb'
+    out['fig2'].append(dict(title=f'({lab}) {name}, k = {k}, L = {M}\nlargest cluster {res[7]:.2g}; wraps: {"yes" if res[3] else "no"}',
+                            k=k, rods={str(c): v for c, v in rods.items()}, lims=lm))
+    print(f'fig2 {lat} k={k} L={M}: {sum(len(v) for v in rods.values())} rods in window, largest cluster {res[7]:.3g}', flush=True)
 
 # ---------------- Figure 4: periodic constructions (cases as in F.fig2, drawn by F.draw_construction)
 import constructions as C

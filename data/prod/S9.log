@@ -1,0 +1,10 @@
+S9 finished: needles
+kagome 6 1024 done 100 samples in 14.0 s
+kagome 6 2048 done 100 samples in 76.4 s
+restarted 2026-12-19T14:54:31-06:00 after stop: 16384 part with 2 workers (15.6 GB WSL memory)
+kagome 6 1024 complete
+kagome 6 2048 complete
+kagome 6 4096 done 120 samples in 412.2 s
+kagome 6 8192 done 100 samples in 1425.8 s
+kagome 6 16384 done 99 samples in 12784.0 s
+S9 finished: clust big
