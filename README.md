@@ -4,7 +4,8 @@ Code and per-sample data for the manuscript *Jammed states of straight rods that
 adsorption on the kagome and Lieb lattices* (T. Rojas, in preparation for J. Stat. Mech.: Theory Exp.).
 
 Archived on Zenodo: [10.5281/zenodo.25126732](https://doi.org/10.5281/zenodo.25126732) always resolves to the latest
-version. Versions: v1.3.0 (cited in the paper), which adds stage S9 (`code/prod_S9.sh`): kagome k = 6 at
+version. Versions: v1.3.0, [10.5281/zenodo.25434754](https://doi.org/10.5281/zenodo.25434754) (cited in the paper),
+which adds stage S9 (`code/prod_S9.sh`): kagome k = 6 at
 L = 16384, cluster statistics of the k = 6 jammed state that do not use wrapping (`kclust.py`, `analysis/clust_fit.py`,
 table S4, figure S1) and the contact degree of bond needles (`kp_contacts.py`, figure 5(a), (b)); v1.2.0,
 [10.5281/zenodo.25260566](https://doi.org/10.5281/zenodo.25260566), which adds the coverage ratios with the parent lattice at k/2
