@@ -1,6 +1,7 @@
 """Figures 3, 5 and 6 from data/prod/summary.json (analysis/collect.py); the file names follow the compiled order.
- F3  finite-size scaling of the jammed state: (a) kagome R_e(L); (b) kagome P_max(L); (c) Lieb and checkerboard R_e(L);
-     (d) straight needles on square-lattice bonds, crossings forbidden (crossings allowed: R_e = 1 for every length).
+ F3  finite-size scaling of the jammed state: (a) kagome R_e(L); (b) kagome P_max(L); (c), (d) kagome k = 6 cluster
+     statistics from clust_fit.json next to SUMMARY.json (clust_panels.py); (e) Lieb and checkerboard P_max(L);
+     (f) straight needles on square-lattice bonds, crossings forbidden (crossings allowed: R_e = 1 for every length).
  F6  (a) jamming coverage theta_J(k) on six lattices; (b) kagome theta_J(k) and the RSA percolation threshold p_c(k)
      (first-wrap coverage at the largest L); (c) theta_J ratios kagome/triangular and Lieb/square against 1/k.
  F5  (a) contacts per k-mer against k; (b) fraction of isolated k-mers; (c) theta_J / p_c^site with percolating (filled)
@@ -14,6 +15,7 @@ import matplotlib.pyplot as plt
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import style as S
 S.apply()
+import clust_panels as CP
 
 PCSITE = {'kagome': 1 - 2 * math.sin(math.pi / 18), 'square': 0.592746, 'triangular': 0.5, 'checkerboard': 0.5,
           'honeycomb': 0.697040, 'lieb': 0.7396}   # Lieb: Oliveira et al. 2021; our own lieb_pc() estimate agrees (SM S1)
@@ -63,8 +65,8 @@ def lieb_pc(R):
                 est.append((M, a['p'] + (RE_C - a['Re']) * (b['p'] - a['p']) / (b['Re'] - a['Re'])))
     return est[-1][1] if est else 0.739
 
-def fig4(R, outdir):
-    fig, axs = plt.subplots(2, 2, figsize=(5.9, 4.9))
+def fig4(R, outdir, C):
+    fig, axs = plt.subplots(3, 2, figsize=(5.9, 7.2))
     kag = runs(R, 'kagome')
     ks = sorted({k for k, _ in kag})
     ax = axs[0, 0]; ramp = S.BLUE_RAMP
@@ -98,7 +100,9 @@ def fig4(R, outdir):
     ax.set_ylabel('largest cluster $P_{\\max}$'); ax.set_ylim(1e-6, 3.0); ax.set_xlim(90, 3.2e4)
     ax.legend(ncol=4, fontsize=7.2, loc='lower left', handlelength=1.2, columnspacing=0.5, handletextpad=0.3)
     ax.set_title('(b) kagome', loc='left')
-    ax = axs[1, 0]
+    ax = axs[1, 0]; CP.draw_ns(ax, C); ax.set_title('(c) kagome, k = 6: cluster sizes', loc='left')
+    ax = axs[1, 1]; CP.draw_growth(ax, C); ax.set_title("(d) kagome, k = 6: $\\chi'$ and $\\xi_2$", loc='left')
+    ax = axs[2, 0]
     lieb = {kL: v for kL, v in runs(R, 'lieb', 'S2').items() if kL[0] <= 8}   # k = 9-19 (S2b) are in table 1
     chk = runs(R, 'checkerboard')
     kl = sorted({k for k, _ in lieb}); rc = S.ramp(len(kl) - 1); j = 0
@@ -114,9 +118,10 @@ def fig4(R, outdir):
                     label=f'checkerb. k = {kc}')
     ax.set_xscale('log', base=2); ax.set_yscale('log'); ax.set_ylim(3e-8, 3.0); ax.set_xlabel('linear size L')
     ax.set_ylabel('largest cluster $P_{\\max}$')
-    ax.legend(ncol=3, fontsize=7.2, loc='lower left', handlelength=1.2, columnspacing=0.4, handletextpad=0.3)
-    ax.set_title('(c) Lieb and checkerboard', loc='left')
-    ax = axs[1, 1]
+    ax.legend(ncol=3, fontsize=6.6, loc='lower left', handlelength=1.0, columnspacing=0.3, handletextpad=0.25,
+              borderaxespad=0.3)
+    ax.set_title('(e) Lieb and checkerboard', loc='left')
+    ax = axs[2, 1]
     kp = ctrl(R, 'kpno')
     for i, a in enumerate([a for a in (4, 5, 6, 7, 8) if any(k == a for k, _ in kp)]):
         Ls = sorted(L for k, L in kp if k == a)
@@ -124,7 +129,7 @@ def fig4(R, outdir):
                     color=S.SLOT[7] if a == 6 else S.ramp(5)[i], lw=1.2, ms=4, capsize=0, label=f'a = {a}')
     ax.set_xscale('log', base=2); ax.set_ylim(-0.03, 1.05); ax.set_xlabel('linear size L (checkerboard grid)')
     ax.set_ylabel('$R_e$'); ax.legend(fontsize=7.2, loc='center right')
-    ax.set_title('(d) bond needles, no crossing', loc='left')
+    ax.set_title('(f) bond needles, no crossing', loc='left')
     fig.tight_layout()
     for ext in ('pdf', 'png'): fig.savefig(os.path.join(outdir, f'fig3_fss.{ext}'))
     plt.close(fig)
@@ -224,4 +229,5 @@ def fig6(R, outdir):
 
 if __name__ == '__main__':
     R = json.load(open(sys.argv[1])); out = sys.argv[2]; os.makedirs(out, exist_ok=True)
-    fig4(R, out); fig5(R, out); fig6(R, out); print('ok')
+    C = json.load(open(os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), 'clust_fit.json')))
+    fig4(R, out, C); fig5(R, out); fig6(R, out); print('ok')

@@ -25,11 +25,11 @@ def check(name, latname, triple, k):
 
 for M in (24, 48): check('kagome rings', 'kagome', C.kagome_rings(M), 2)
 for M in (36, 72): check('kagome pinwheels', 'kagome', C.kagome_pinwheels(M), 3)
-for k in (4, 5, 6, 7, 10):
+for k in (4, 5, 6, 7, 8, 9, 10):
     M = 2 * (k + 1) * 4 if (2 * (k + 1) * 4) % 2 == 0 else 0
     check('kagome bricks', 'kagome', C.kagome_bricks(M, k), k)
 for M in (16, 32): check('lieb rings', 'lieb', C.lieb_rings(M), 2)
-for k in (3, 5, 7):
+for k in (3, 5, 7, 9):
     M = 4 * (k + 1); check('lieb odd', 'lieb', C.lieb_odd(M, k), k)
-for k in (4, 6):
+for k in (4, 6, 8):
     M = 4 * (k + 1); check('lieb even', 'lieb', C.lieb_even(M, k), k)

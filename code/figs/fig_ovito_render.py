@@ -4,7 +4,10 @@ them with matplotlib in the layout of the vector figures (same titles, notes, le
 vector). Every mark keeps the width it has in the vector figure: line widths and marker diameters in points are
 converted to lattice units per panel, from the panel's actual scale on the page. Empty sites (Figure 4) stay vector
 open circles, because white spheres vanish against the page.
-usage: LD_LIBRARY_PATH=<structviz libOpenGL> python fig_ovito_render.py GEOMETRY.json OUTDIR   (see fig_ovito.sh)"""
+Figure 1 has a third row (since 2026-12-19) with one wide panel, (g), on what wrapping means: the periodic images
+outside the cell are faded with a white veil and the cell is outlined, both vector.
+usage: LD_LIBRARY_PATH=<structviz libOpenGL> python fig_ovito_render.py GEOMETRY.json OUTDIR [fig1,fig2,fig4]
+       (see fig_ovito.sh; the optional third argument renders only the figures named)"""
 import sys, os, json
 import numpy as np
 from ovito.data import DataCollection
@@ -14,6 +17,8 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
+from matplotlib.path import Path
+from matplotlib.patches import PathPatch
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import style as S                      # palette and rcParams (pure matplotlib)
 S.apply()
@@ -21,7 +26,8 @@ DPI = 600
 def rgb(h): return [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
 
 # point sizes of the vector figures in fig_schematic.py: line widths, and scatter diameters sqrt(s)
-SPEC = {'fig1': dict(name='fig1_lattices', figsize=(6.6, 4.6), grid=(2, 3), adjust=dict(wspace=0.08, hspace=0.32),
+SPEC = {'fig1': dict(name='fig1_lattices', figsize=(6.6, 6.75), grid=(2, 3), adjust=dict(wspace=0.08, hspace=0.36, top=0.97,
+                     bottom=0.04), wide=0.78,                # wide: height ratio of the extra full-width row, panel (g)
                      tfs=8.0, lat=0.8, site=2.0, contact=2.2, rod=3.2, bead=4.0),
         'fig2': dict(name='fig2_snapshots', figsize=(7.0, 3.4), grid=(2, 3), adjust=dict(wspace=0.05, hspace=0.14, bottom=0.06, top=0.93),
                      tfs=7.4, rod=[1.5, 1.1, 0.7, 1.5, 1.5, 1.5]),         # per panel; Lieb panels at the scale of (a)
@@ -92,10 +98,17 @@ def scene(fig_id, p, ptu, spec):
 
 geo = json.load(open(sys.argv[1])); outdir = sys.argv[2]
 work = os.path.join(outdir, 'ovito'); os.makedirs(work, exist_ok=True)
-for fig_id in ('fig1', 'fig2', 'fig4'):
+which = sys.argv[3].split(',') if len(sys.argv) > 3 else ('fig1', 'fig2', 'fig4')
+for fig_id in which:
     spec, panels = SPEC[fig_id], geo[fig_id]
-    fig, axs = plt.subplots(*spec['grid'], figsize=spec['figsize'])
-    fig.subplots_adjust(**spec['adjust'])
+    if 'wide' in spec:                                      # grid plus one full-width row below it
+        nr, nc = spec['grid']
+        fig = plt.figure(figsize=spec['figsize'])
+        gs = fig.add_gridspec(nr + 1, nc, height_ratios=[1] * nr + [spec['wide']], **spec['adjust'])
+        axs = np.array([fig.add_subplot(gs[i, j]) for i in range(nr) for j in range(nc)] + [fig.add_subplot(gs[nr, :])])
+    else:
+        fig, axs = plt.subplots(*spec['grid'], figsize=spec['figsize'])
+        fig.subplots_adjust(**spec['adjust'])
     for ax, p in zip(axs.flat, panels):
         x0, x1, y0, y1 = p['lims']; ax.set_xlim(x0, x1); ax.set_ylim(y0, y1); ax.set_aspect('equal'); ax.axis('off')
     fig.canvas.draw()                                       # apply the equal-aspect box adjustment
@@ -109,6 +122,15 @@ for fig_id in ('fig1', 'fig2', 'fig4'):
         if p.get('empties'):
             e = np.array(p['empties'])
             ax.scatter(e[:, 0], e[:, 1], s=9, facecolors='white', edgecolors=S.INK2, linewidths=0.6, zorder=3)
+        if p.get('outline'):
+            o = np.array(p['outline'])
+            if p.get('fade'):                               # white veil over the window outside the cell
+                box = [(x0, y0), (x0, y1), (x1, y1), (x1, y0), (x0, y0)]
+                # box clockwise, cell anticlockwise, so the cell is a hole in the veil
+                path = Path(np.vstack([box, o]), [Path.MOVETO] + [Path.LINETO] * 3 + [Path.CLOSEPOLY]
+                            + [Path.MOVETO] + [Path.LINETO] * (len(o) - 2) + [Path.CLOSEPOLY])
+                ax.add_patch(PathPatch(path, facecolor='white', edgecolor='none', alpha=0.62, zorder=2))
+            ax.plot(o[:, 0], o[:, 1], color=S.INK, lw=0.8, ls=(0, (4, 2.5)), zorder=4)
         ax.set_xlim(x0, x1); ax.set_ylim(y0, y1)
         ax.set_title(p['title'], fontsize=spec['tfs'], color=S.INK, loc='left')
         for j, t in enumerate(p.get('notes', [])):

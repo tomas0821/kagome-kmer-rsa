@@ -4,10 +4,13 @@ Code and per-sample data for the manuscript *Jammed states of straight rods that
 adsorption on the kagome and Lieb lattices* (T. Rojas, in preparation for J. Stat. Mech.: Theory Exp.).
 
 Archived on Zenodo: [10.5281/zenodo.25126732](https://doi.org/10.5281/zenodo.25126732) always resolves to the latest
-version. Versions: v1.3.0, [10.5281/zenodo.25434754](https://doi.org/10.5281/zenodo.25434754) (cited in the paper),
-which adds stage S9 (`code/prod_S9.sh`): kagome k = 6 at
+version. Versions: v1.3.1 (cited in the paper), the same data with the figure code of the revised paper: figure 3
+now includes the cluster statistics as panels (c) and (d) (`figs/clust_panels.py`, replacing `figs/fig_sm.py` and figure
+S1), figure 1 has a panel (g) on what wrapping means, and `verify_constructions.py` checks every length that
+`theory/constructions.py` builds (kagome k = 2 to 10, Lieb k = 2 to 9); v1.3.0,
+[10.5281/zenodo.25434754](https://doi.org/10.5281/zenodo.25434754), which adds stage S9 (`code/prod_S9.sh`): kagome k = 6 at
 L = 16384, cluster statistics of the k = 6 jammed state that do not use wrapping (`kclust.py`, `analysis/clust_fit.py`,
-table S4, figure S1) and the contact degree of bond needles (`kp_contacts.py`, figure 5(a), (b)); v1.2.0,
+table S4, then figure S1) and the contact degree of bond needles (`kp_contacts.py`, figure 5(a), (b)); v1.2.0,
 [10.5281/zenodo.25260566](https://doi.org/10.5281/zenodo.25260566), which adds the coverage ratios with the parent lattice at k/2
 (`analysis/ratio_fit.py`, figure 6(c), table S3) and the sensitivity of the decay-length fits
 (`analysis/efold_sens.py`); v1.1.0, [10.5281/zenodo.25133059](https://doi.org/10.5281/zenodo.25133059), which adds the
@@ -30,11 +33,11 @@ and honeycomb (zigzag) lattices and bond needles on the square lattice with and 
 | `code/run.py` | resumable parallel driver, one CSV row per sample |
 | `code/cf2.py`, `honey.py`, `dil.py`, `kp.py`, `ctrl.py`, `contacts.py`, `s5.py`, `site_pc.py` | control models and observables: cross-wrapping classes, honeycomb zigzag rods, random dilution, bond needles, control lattices, contact statistics, anisotropic deposition, site thresholds |
 | `code/kclust.py`, `kp_contacts.py` | stage S9: cluster statistics of the jammed state (mean size of the finite clusters, second-moment correlation length, cluster-size histogram; same seeds as `run.py`, so the same samples), and contact statistics of jammed bond needles |
-| `code/theory/` | exact periodic constructions (section 4 of the paper); `verify_constructions.py` checks them |
+| `code/theory/` | exact periodic constructions (section 4 of the paper): `constructions.py` builds them and checks them with its own lattice, jamming and cluster routines (`lat.py`); `code/verify_constructions.py` repeats the checks with the production routines |
 | `code/xcheck.py`, `validate.py`, `t_honey.py`, `t_cf2.py`, `indep_dimer.py` | tests: union-find against breadth-first search, literature values, an independent dimer code |
 | `code/prod_S*.sh` | the production stages exactly as run |
 | `code/analysis/` | summaries, fits and tables |
-| `code/figs/` | figures: `fig_data.py` (data plots), `fig_sm.py` (figure S1), `fig_schematic.py` (vector versions of Figs. 1, 2, 4), `fig_ovito.sh` (OVITO renders of Figs. 1, 2, 4 used in the paper) |
+| `code/figs/` | figures: `fig_data.py` (data plots, Figs. 3, 5, 6), `clust_panels.py` (Fig. 3(c), (d)), `fig_schematic.py` (vector versions of Figs. 1, 2, 4; Fig. 1(g) exists only as a render), `fig_ovito.sh` (OVITO renders of Figs. 1, 2, 4 used in the paper) |
 | `data/prod/` | per-sample production data, stage by stage, with the derived JSON files and `code_hashes.txt` per stage |
 | `figures/`, `tables/` | the paper's figures and LaTeX tables as generated |
 
@@ -69,7 +72,7 @@ need OVITO 3.17 (`pip install ovito`); headless rendering needs `libOpenGL.so.0`
 cd code
 export NUMBA_NUM_THREADS=1
 python xcheck.py && python validate.py && python t_honey.py && python t_cf2.py   # tests
-python verify_constructions.py                                                   # exact constructions
+(cd theory && python constructions.py) && python verify_constructions.py        # exact constructions, two codes
 # one production run: LAT K1 K2 X M NSAMP WORKERS OUT [--nocf] [--n1 3.0] [--a A]
 python run.py kagome 6 6 0 2048 400 6 ../data/prod/S2/kagome_k6_M2048.csv --nocf
 bash prod_S2.sh                                                                  # a full stage (see each script)
@@ -82,8 +85,7 @@ python analysis/clust_fit.py ../data/prod ../data/prod/clust_fit.json
 python analysis/s5_fit.py ../data/prod ../data/prod/s5_fit.json ../figures
 python analysis/tables.py ../data/prod/summary.json ../tables
 python analysis/sm_tables.py ../data/prod ../tables
-python figs/fig_data.py ../data/prod/summary.json ../figures
-python figs/fig_sm.py ../data/prod/clust_fit.json ../figures
+python figs/fig_data.py ../data/prod/summary.json ../figures          # also reads clust_fit.json next to summary.json
 bash figs/fig_ovito.sh            # Figs. 1, 2, 4 (set PY_SIM, PY_OVITO, OVITO_LIBGL for your machine)
 ```
 

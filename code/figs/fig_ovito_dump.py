@@ -42,6 +42,63 @@ for (title, lat, n, A, B), lab in zip(cases, 'abcdef'):
     out['fig1'].append(dict(title=f'({lab}) {title}', segs=segs, sites=pts, contacts=contacts,
                             rods=[[r, c] for r, c in rods], empties=[], notes=notes, lims=lims(allx, ally)))
 
+# ---------------- Figure 1(g): what wrapping means (added 2026-12-19; OVITO version only). A hand-built, sparse (not
+# jammed) set of trimers on a kagome torus with L = 12, drawn as the cell and its periodic images to either side. The
+# blue cluster joins its own image one period along u, so it wraps; the grey one touches both sides of the cell but is
+# finite. Both statements are checked below with a breadth-first search in unwrapped coordinates.
+from collections import deque
+LW = 12
+def wsite(u, v): return not (u % 2 == 0 and v % 2 == 0)
+def wonline(u, v, d): return {(1, 0): v % 2 == 1, (0, 1): u % 2 == 1, (1, -1): (u + v) % 2 == 1}[d]
+def wrod(u, v, d, k=3):
+    r = [(u + j * d[0], v + j * d[1]) for j in range(k)]
+    assert all(wsite(a % LW, b % LW) for a, b in r) and wonline(u % LW, v % LW, d)
+    return r
+def wbond(u, v, du, dv):
+    d = (du, dv) if (du, dv) in ((1, 0), (0, 1), (1, -1)) else (-du, -dv)
+    a = (u, v) if (du, dv) == d else (u + du, v + dv)
+    return wsite(u % LW, v % LW) and wsite((u + du) % LW, (v + dv) % LW) and wonline(a[0] % LW, a[1] % LW, d)
+WBLUE = [wrod(0, 5, (1, 0)), wrod(3, 4, (1, -1)), wrod(5, 3, (0, 1)), wrod(6, 5, (1, 0)), wrod(9, 4, (1, -1)),
+         wrod(11, 3, (0, 1))]
+WGREY = [wrod(10, 11, (1, 0)), wrod(13, 10, (1, -1)), wrod(15, 9, (1, 0))]
+wocc = {}
+for i, r in enumerate(WBLUE + WGREY):
+    for a, b in r:
+        assert (a % LW, b % LW) not in wocc; wocc[(a % LW, b % LW)] = i
+WNB = [(1, 0), (-1, 0), (0, 1), (0, -1), (1, -1), (-1, 1)]
+wseen, wcl = set(), []
+for s0 in wocc:
+    if s0 in wseen: continue
+    pos = {s0: s0}; q = deque([s0]); wseen.add(s0); wr = False; mem = set()
+    while q:
+        s = q.popleft(); mem.add(wocc[s]); P = pos[s]
+        for du, dv in WNB:
+            t = ((s[0] + du) % LW, (s[1] + dv) % LW)
+            if t not in wocc or not wbond(P[0], P[1], du, dv): continue
+            Pt = (P[0] + du, P[1] + dv)
+            if t not in pos: pos[t] = Pt; wseen.add(t); q.append(t)
+            elif pos[t] != Pt: wr = True
+    wcl.append((sorted(mem), wr))
+assert sorted(wcl) == [(list(range(6)), True), ([6, 7, 8], False)], wcl
+R3h = R3 / 2
+wl = [-5.0, 22.5, -0.5 * R3h - 0.35, (LW - 0.5) * R3h + 0.35]          # half a period of image on either side
+wsegs, wpts = [], []
+for u in range(-LW - 2, 2 * LW + 2):
+    for v in range(-1, LW + 1):
+        if not wsite(u, v): continue
+        wpts.append(xy('kagome', u, v))
+        for du, dv in ((1, 0), (0, 1), (1, -1)):
+            if wbond(u, v, du, dv): wsegs.append([xy('kagome', u, v), xy('kagome', u + du, v + dv)])
+inwin = lambda p: wl[0] - 1 <= p[0] <= wl[1] + 1 and wl[2] - 1 <= p[1] <= wl[3] + 1
+wsegs = [sg for sg in wsegs if inwin(sg[0]) and inwin(sg[1])]; wpts = [p for p in wpts if inwin(p)]
+wrods = [[[xy('kagome', a + sh, b) for a, b in r], col] for sh in (-LW, 0, LW)
+         for rs, col in ((WBLUE, S.SLOT[0]), (WGREY, S.INK2)) for r in rs]
+cell = [xy('kagome', u, v) for u, v in ((-0.5, -0.5), (LW - 0.5, -0.5), (LW - 0.5, LW - 0.5), (-0.5, LW - 0.5), (-0.5, -0.5))]
+out['fig1'].append(dict(title='(g) wrapping on a kagome torus, L = 12: the cell (dashed) and its images',
+                        segs=wsegs, sites=wpts, contacts=[], rods=wrods, empties=[], lims=wl, outline=cell,
+                        fade=True, notes=['blue: joins its own image, so it wraps;   grey: touches both sides of the cell, '
+                                          'but does not wrap']))
+
 # ---------------- Figure 2: jammed snapshots (cases, seed scan and median rule as in F.fig3)
 # Row 1 (kagome) as in F.fig3. Row 2 (Lieb k = 3, 4, 5; added 2026-12-19, OVITO version only) uses the same rule on the
 # S2 Lieb samples at L = 256, in a 56 x 32 window, the width and aspect of the kagome panels.
