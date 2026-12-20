@@ -4,7 +4,7 @@ Code and per-sample data for the manuscript *Jammed states of straight rods that
 adsorption on the kagome and Lieb lattices* (T. Rojas, in preparation for J. Stat. Mech.: Theory Exp.).
 
 Archived on Zenodo: [10.5281/zenodo.25126732](https://doi.org/10.5281/zenodo.25126732) always resolves to the latest
-version. Versions: v1.3.1 (cited in the paper), the same data with the figure code of the revised paper: figure 3
+version. Versions: v1.3.1, [10.5281/zenodo.25438670](https://doi.org/10.5281/zenodo.25438670) (cited in the paper), the same data with the figure code of the revised paper: figure 3
 now includes the cluster statistics as panels (c) and (d) (`figs/clust_panels.py`, replacing `figs/fig_sm.py` and figure
 S1), figure 1 has a panel (g) on what wrapping means, and `verify_constructions.py` checks every length that
 `theory/constructions.py` builds (kagome k = 2 to 10, Lieb k = 2 to 9); v1.3.0,
